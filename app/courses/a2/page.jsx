@@ -6,38 +6,75 @@ import {
   Clock3,
   GraduationCap,
   Headphones,
+  Wallet,
 } from "lucide-react";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 export const metadata = {
   title: "کلاس زبان آلمانی A2 در اصفهان | خصوصی و گروهی | دویچینو",
   description:
-    "ثبت‌نام کلاس زبان آلمانی A2 در اصفهان؛ دوره خصوصی و گروهی با کتاب‌های Menschen A2.1 و A2.2، حضوری در محدوده حکیم نظامی و آنلاین، همراه با پشتیبانی آموزشی و مشاوره اولیه رایگان در آکادمی دویچینو.",
+    "آموزش زبان آلمانی A2 در اصفهان و آنلاین؛ کلاس خصوصی و گروهی با کتاب‌های Menschen A2.1 و A2.2، تدریس مستقیم مسیح سلیمانی و مشاوره رایگان.",
   alternates: {
     canonical: "https://www.deutschino.ir/courses/a2",
   },
   openGraph: {
     title: "کلاس زبان آلمانی A2 در اصفهان | آکادمی دویچینو",
     description:
-      "آموزش زبان آلمانی سطح A2 در کلاس‌های خصوصی و گروهی، حضوری در اصفهان و آنلاین. آشنایی با شرایط دوره، منابع آموزشی و ثبت‌نام.",
+      "ادامه یادگیری زبان آلمانی در سطح A2 با کلاس خصوصی و گروهی، حضوری در اصفهان و آنلاین.",
     url: "https://www.deutschino.ir/courses/a2",
     siteName: "Deutschino",
     locale: "fa_IR",
     type: "website",
+    images: [
+      {
+        url: "https://www.deutschino.ir/books2.jpg",
+        width: 900,
+        height: 350,
+        alt: "منابع آموزش زبان آلمانی A2 در آکادمی دویچینو",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "کلاس زبان آلمانی A2 در اصفهان | دویچینو",
+    description:
+      "آموزش زبان آلمانی سطح A2، خصوصی و گروهی، حضوری و آنلاین.",
+    images: ["https://www.deutschino.ir/books2.jpg"],
   },
 };
 
 const courseSchema = {
   "@context": "https://schema.org",
   "@type": "Course",
+  "@id": "https://www.deutschino.ir/courses/a2#course",
   name: "دوره آموزش زبان آلمانی A2",
   description:
-    "دوره آموزش زبان آلمانی سطح A2 در آکادمی دویچینو؛ شامل آموزش واژگان، گرامر، مکالمه و مهارت‌های چهارگانه زبان آلمانی با استفاده از کتاب‌های Menschen A2.1 و A2.2. امکان شرکت در کلاس خصوصی و گروهی به‌صورت حضوری در اصفهان و آنلاین.",
+    "دوره آموزش زبان آلمانی سطح A2 در آکادمی دویچینو؛ شامل آموزش واژگان، گرامر، مکالمه و مهارت‌های چهارگانه با استفاده از کتاب‌های Menschen A2.1 و A2.2. امکان شرکت در کلاس خصوصی و گروهی به‌صورت حضوری در اصفهان و آنلاین.",
   url: "https://www.deutschino.ir/courses/a2",
   inLanguage: "de",
   educationalLevel: "A2",
+  courseMode: ["حضوری", "آنلاین"],
   provider: {
     "@id": "https://www.deutschino.ir/#organization",
   },
+  instructor: {
+    "@type": "Person",
+    "@id": "https://www.deutschino.ir/#person",
+    name: "مسیح سلیمانی",
+    jobTitle: "مدرس زبان آلمانی",
+    url: "https://www.deutschino.ir/",
+    worksFor: {
+      "@id": "https://www.deutschino.ir/#organization",
+    },
+  },
+  teaches: [
+    "گرامر زبان آلمانی A2",
+    "واژگان سطح A2",
+    "مکالمه روزمره آلمانی",
+    "صحبت درباره تجربیات و اتفاقات گذشته",
+    "مهارت خواندن و نوشتن",
+    "مهارت شنیدن و صحبت کردن",
+  ],
 };
 
 const breadcrumbSchema = {
@@ -67,6 +104,9 @@ const breadcrumbSchema = {
 
 const whatsappNumber = "989130061984";
 
+const whatsappLink = (message) =>
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
 const features = [
   {
     icon: Clock3,
@@ -79,24 +119,24 @@ const features = [
     description: "تسلط به سطح A1",
   },
   {
-    icon: Headphones,
-    title: "پشتیبانی آموزشی",
-    description: "رفع اشکال و بررسی تمرین‌ها",
-  },
-  {
     icon: BookOpen,
     title: "منابع آموزشی",
     description: "Menschen A2.1 و A2.2",
   },
+  {
+    icon: Headphones,
+    title: "پشتیبانی",
+    description: "رفع اشکال و بررسی تمرین‌ها",
+  },
 ];
 
 const outcomes = [
-  "صحبت درباره موضوعات روزمره، تجربیات و اتفاقات گذشته",
-  "گسترش واژگان مربوط به زندگی روزمره، سفر، کار و اوقات فراغت",
+  "صحبت درباره موضوعات روزمره و تجربیات گذشته",
+  "گسترش واژگان مربوط به زندگی، سفر و کار",
   "استفاده از گرامر سطح A2 و ساخت جمله‌های پیچیده‌تر",
-  "بیان خواسته‌ها، علایق، برنامه‌ها و نظرات شخصی",
+  "بیان خواسته‌ها، علایق و برنامه‌های شخصی",
   "تقویت مهارت شنیدن، خواندن، نوشتن و مکالمه",
-  "برقراری ارتباط مستقل‌تر در موقعیت‌های آشنای روزمره",
+  "برقراری ارتباط مستقل‌تر در موقعیت‌های روزمره",
 ];
 
 const faqs = [
@@ -113,7 +153,7 @@ const faqs = [
   {
     question: "شهریه کلاس زبان آلمانی A2 چقدر است؟",
     answer:
-      "هزینه بسته ۱۰ جلسه‌ای کلاس خصوصی ۹٬۴۰۰٬۰۰۰ تومان و کلاس گروهی ۴٬۵۰۰٬۰۰۰ تومان است. هر جلسه ۹۰ دقیقه برگزار می‌شود.",
+      "هزینه بسته ۱۰ جلسه‌ای کلاس خصوصی ۹٬۴۰۰٬۰۰۰ تومان و کلاس گروهی ۵٬۵۰۰٬۰۰۰ تومان است. هر جلسه ۹۰ دقیقه برگزار می‌شود.",
   },
   {
     question: "کلاس‌های زبان آلمانی دویچینو در کدام منطقه اصفهان برگزار می‌شوند؟",
@@ -142,14 +182,7 @@ const faqs = [
   },
 ];
 
-function whatsappLink(message) {
-  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-}
-
 export default function A2Page() {
-  const generalMessage =
-    "سلام، برای ثبت‌نام دوره زبان آلمانی A2 و دریافت مشاوره راهنمایی می‌خواهم.";
-
   return (
     <main className="min-h-screen bg-white text-[#0A2540]">
       <script
@@ -166,69 +199,74 @@ export default function A2Page() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-6">
+      <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7">
         {/* Logo */}
-        <div className="flex justify-center mb-3 md:mb-6">
-          <Link href="/" aria-label="صفحه اصلی آکادمی دویچینو">
+        <div className="mb-5 flex justify-center md:mb-8">
+          <Link href="/" aria-label="صفحه اصلی دویچینو">
             <Image
               src="/logo.jpg"
-              alt="لوگوی آکادمی آموزش زبان آلمانی دویچینو"
+              alt="لوگوی آکادمی دویچینو"
               width={120}
               height={120}
-              className="w-auto h-20 md:h-24"
+              className="h-16 w-auto md:h-20"
               priority
             />
           </Link>
         </div>
 
-        {/* Course Introduction */}
+        {/* Introduction */}
         <section
           dir="rtl"
-          className="max-w-4xl mx-auto mt-4 md:mt-8 text-center"
+          className="mx-auto mt-3 max-w-4xl text-center md:mt-6"
         >
-          <h1 className="text-2xl md:text-4xl font-bold mb-3">
+          <h1 className="mb-3 text-2xl font-bold leading-relaxed md:text-4xl">
             کلاس زبان آلمانی A2 در اصفهان؛ ادامه مسیر یادگیری
           </h1>
 
-          <p className="text-sm md:text-base leading-8 text-gray-700">
-            اگر سطح A1 زبان آلمانی را گذرانده‌اید، دوره A2 آکادمی دویچینو
-            به شما کمک می‌کند دانش زبانی خود را گسترش دهید. این دوره به‌صورت
-            خصوصی و گروهی، حضوری در اصفهان و آنلاین برگزار می‌شود و مهارت‌های
-            مکالمه، شنیداری، خواندن و نوشتن را در کنار واژگان و گرامر سطح A2
-            پوشش می‌دهد.
+          <p className="mx-auto max-w-3xl text-sm leading-8 text-gray-600 md:text-base">
+            اگر سطح A1 زبان آلمانی را گذرانده‌اید، در دوره A2 آکادمی
+            دویچینو دانش زبانی خود را گسترش می‌دهید. آموزش خصوصی و گروهی،
+            حضوری در اصفهان و آنلاین، با تمرکز بر گرامر، واژگان و مهارت‌های
+            چهارگانه زبان آلمانی.
           </p>
         </section>
 
         {/* Banner */}
-        <div className="flex justify-center mt-6">
+        <div className="mt-6 flex justify-center md:mt-8">
           <Image
             src="/books2.jpg"
-            alt="کتاب‌ها و منابع آموزش زبان آلمانی سطح A2، Menschen A2.1 و A2.2"
+            alt="کتاب‌ها و منابع آموزش زبان آلمانی A2، Menschen A2.1 و A2.2"
             width={900}
             height={350}
-            className="rounded-xl object-cover w-full max-w-[260px] md:max-w-[380px] h-auto"
+            className="h-auto w-full max-w-[220px] rounded-xl object-cover md:max-w-[380px]"
             priority
           />
         </div>
 
-        {/* Course Features */}
+        {/* Features */}
         <section
           dir="rtl"
-          className="max-w-4xl mx-auto mt-6 md:mt-8 grid grid-cols-2 md:grid-cols-4 gap-4"
+          className="mx-auto mt-7 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-5 border-y border-gray-100 py-5 md:mt-8 md:grid-cols-4 md:gap-5"
         >
           {features.map((feature) => {
             const Icon = feature.icon;
 
             return (
-              <div key={feature.title} className="text-center py-2">
+              <div
+                key={feature.title}
+                className="flex flex-col items-center text-center"
+              >
                 <Icon
-                  size={23}
-                  className="mx-auto mb-2 text-[#0A2540]"
+                  size={21}
+                  strokeWidth={1.7}
+                  className="mb-2 text-[#0A2540]"
                 />
-                <p className="font-bold text-sm md:text-base mb-1">
+
+                <p className="mb-1 text-sm font-semibold">
                   {feature.title}
                 </p>
-                <p className="text-xs md:text-sm text-gray-600 leading-6">
+
+                <p className="text-xs leading-6 text-gray-500">
                   {feature.description}
                 </p>
               </div>
@@ -237,164 +275,194 @@ export default function A2Page() {
         </section>
 
         {/* Learning Outcomes */}
-        <section dir="rtl" className="max-w-4xl mx-auto mt-10 md:mt-12">
-          <h2 className="text-xl md:text-2xl font-bold mb-4">
-            در پایان سطح A2 چه مهارت‌هایی خواهید داشت؟
+        <section
+          dir="rtl"
+          className="mx-auto mt-10 max-w-4xl md:mt-12"
+        >
+          <h2 className="mb-4 text-xl font-bold md:text-2xl">
+            بعد از A2 چه مهارت‌هایی خواهید داشت؟
           </h2>
 
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm md:text-base leading-8">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm leading-8 text-gray-700 md:grid-cols-2 md:text-base">
             {outcomes.map((outcome) => (
               <li key={outcome} className="flex items-start gap-2">
-                <span className="text-green-600">✓</span>
+                <span className="mt-1 text-[#0A2540]">✓</span>
                 <span>{outcome}</span>
               </li>
             ))}
           </ul>
         </section>
 
+        {/* Teaching Advantage */}
+        <section
+          dir="rtl"
+          className="mx-auto mt-10 max-w-4xl rounded-xl bg-[#F7F9FC] p-5 md:mt-12 md:p-7"
+        >
+          <h2 className="text-lg font-bold md:text-xl">
+            آموزش مستقیم با مسیح سلیمانی
+          </h2>
+
+          <p className="mt-2 text-sm leading-8 text-gray-600 md:text-base">
+            تمام کلاس‌های خصوصی و گروهی مستقیماً توسط مسیح سلیمانی برگزار
+            می‌شوند. در طول دوره، با استفاده از کتاب‌های Menschen A2.1 و
+            A2.2، جزوه‌ها و تمرین‌های تکمیلی، گرامر و واژگان را در کنار
+            مکالمه و کاربرد عملی زبان آلمانی تمرین می‌کنید.
+          </p>
+        </section>
+
         {/* Pricing */}
         <section
           dir="rtl"
-          className="max-w-3xl mx-auto mt-10 md:mt-14"
+          className="mx-auto mt-10 max-w-3xl md:mt-14"
         >
-          <h2 className="text-xl md:text-2xl font-bold text-center mb-2">
-            هزینه کلاس زبان آلمانی A2
+          <h2 className="mb-2 text-center text-xl font-bold md:text-2xl">
+            هزینه دوره A2
           </h2>
 
-          <p className="text-xs md:text-sm text-gray-600 text-center mb-5">
-            کلاس خصوصی یا گروهی؛ متناسب با شرایط و هدف شما
+          <p className="mb-5 text-center text-xs text-gray-500 md:text-sm">
+            بسته‌های ۱۰ جلسه‌ای؛ هر جلسه ۹۰ دقیقه
           </p>
 
-          <div className="grid grid-cols-2 gap-4 md:gap-8">
+          <div className="grid grid-cols-2 gap-3 md:gap-5">
             {/* Private */}
-            <div className="border border-gray-200 rounded-xl p-3 md:p-5 text-center">
-              <h3 className="text-sm md:text-lg font-bold mb-3">
-                کلاس خصوصی A2
-              </h3>
+            <div className="overflow-hidden rounded-xl border border-gray-200">
+              <div className="border-b border-gray-100 px-2 py-3 text-center md:py-4">
+                <h3 className="text-sm font-bold md:text-lg">
+                  کلاس خصوصی
+                </h3>
+              </div>
 
-              <p className="text-xs text-gray-500 mb-2">
-                بسته ۱۰ جلسه‌ای
-              </p>
+              <div className="p-3 text-center md:p-5">
+                <p className="mb-2 text-xs text-gray-500">
+                  ۱۰ جلسه
+                </p>
 
-              <p className="text-lg md:text-2xl font-bold text-[#0A2540]">
-                ۹٬۴۰۰٬۰۰۰
-              </p>
+                <div className="mb-1 flex items-center justify-center gap-1">
+                  <Wallet size={19} className="shrink-0 text-[#0A2540]" />
 
-              <p className="text-xs text-gray-500 mt-1 mb-3">تومان</p>
+                  <p className="text-lg font-bold text-[#0A2540] md:text-2xl">
+                    ۹٬۴۰۰٬۰۰۰
+                  </p>
+                </div>
 
-              <p className="text-xs text-gray-600 leading-7 mb-4">
-                هر جلسه ۹۴۰٬۰۰۰ تومان
-                <br />
-                ۹۰ دقیقه
-              </p>
+                <p className="mb-3 text-xs text-gray-500">تومان</p>
 
-              <a
-                href={whatsappLink(
-                  "سلام، برای ثبت‌نام کلاس خصوصی زبان آلمانی A2 پیام می‌دهم. لطفاً راهنمایی‌ام کنید."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ثبت‌نام کلاس خصوصی زبان آلمانی A2 در واتساپ"
-                className="block w-full bg-[#0A2540] hover:bg-[#12385c] text-white text-xs md:text-sm py-2.5 md:py-3 px-1 rounded-lg font-bold transition-colors"
-              >
-                ثبت‌نام کلاس خصوصی
-              </a>
+                <p className="mb-4 text-xs leading-6 text-gray-600">
+                  هر جلسه ۹۴۰ هزار تومان
+                </p>
+
+                <TrackedWhatsAppLink
+                  href={whatsappLink(
+                    "سلام، برای ثبت‌نام کلاس خصوصی زبان آلمانی A2 پیام می‌دهم. لطفاً درباره زمان‌بندی کلاس راهنمایی‌ام کنید."
+                  )}
+                  ariaLabel="ثبت‌نام کلاس خصوصی A2"
+                  location="a2_private"
+                  className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
+                >
+                  ثبت‌نام خصوصی
+                </TrackedWhatsAppLink>
+              </div>
             </div>
 
             {/* Group */}
-            <div className="border border-gray-200 rounded-xl p-3 md:p-5 text-center">
-              <h3 className="text-sm md:text-lg font-bold mb-3">
-                کلاس گروهی A2
-              </h3>
+            <div className="overflow-hidden rounded-xl border border-gray-200">
+              <div className="border-b border-gray-100 px-2 py-3 text-center md:py-4">
+                <h3 className="text-sm font-bold md:text-lg">
+                  کلاس گروهی
+                </h3>
+              </div>
 
-              <p className="text-xs text-gray-500 mb-2">
-                بسته ۱۰ جلسه‌ای
-              </p>
+              <div className="p-3 text-center md:p-5">
+                <p className="mb-2 text-xs text-gray-500">
+                  ۱۰ جلسه
+                </p>
 
-              <p className="text-lg md:text-2xl font-bold text-[#0A2540]">
-                ۵٬۵۰۰٬۰۰۰
-              </p>
+                <div className="mb-1 flex items-center justify-center gap-1">
+                  <Wallet size={19} className="shrink-0 text-[#0A2540]" />
 
-              <p className="text-xs text-gray-500 mt-1 mb-3">تومان</p>
+                  <p className="text-lg font-bold text-[#0A2540] md:text-2xl">
+                    ۵٬۵۰۰٬۰۰۰
+                  </p>
+                </div>
 
-              <p className="text-xs text-gray-600 leading-7 mb-2">
-                هر جلسه ۵۵۰٬۰۰۰ تومان
-                <br />
-                ۹۰ دقیقه
-              </p>
+                <p className="mb-3 text-xs text-gray-500">تومان</p>
 
-              <p className="text-xs font-semibold text-[#0A2540] mb-3">
-                حداکثر ۶ نفر
-              </p>
+                <p className="mb-1 text-xs text-gray-600">
+                  هر جلسه ۵۵۰ هزار تومان
+                </p>
 
-              <a
-                href={whatsappLink(
-                  "سلام، برای ثبت‌نام کلاس گروهی زبان آلمانی A2 پیام می‌دهم. لطفاً درباره زمان شروع و ظرفیت کلاس راهنمایی‌ام کنید."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ثبت‌نام کلاس گروهی زبان آلمانی A2 در واتساپ"
-                className="block w-full bg-[#0A2540] hover:bg-[#12385c] text-white text-xs md:text-sm py-2.5 md:py-3 px-1 rounded-lg font-bold transition-colors"
-              >
-                ثبت‌نام کلاس گروهی
-              </a>
+                <p className="mb-3 text-xs font-semibold text-[#0A2540]">
+                  حداکثر ۶ نفر
+                </p>
+
+                <TrackedWhatsAppLink
+                  href={whatsappLink(
+                    "سلام، برای ثبت‌نام کلاس گروهی زبان آلمانی A2 پیام می‌دهم. لطفاً درباره زمان شروع و ظرفیت کلاس راهنمایی‌ام کنید."
+                  )}
+                  ariaLabel="ثبت‌نام کلاس گروهی A2"
+                  location="a2_group"
+                  className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
+                >
+                  ثبت‌نام گروهی
+                </TrackedWhatsAppLink>
+              </div>
             </div>
           </div>
 
-          <p className="text-xs md:text-sm text-gray-600 text-center leading-7 mt-4">
+          <p className="mt-4 text-center text-xs leading-7 text-gray-600 md:text-sm">
             شهریه هر دو نوع کلاس به‌صورت بسته‌های ۱۰ جلسه‌ای پرداخت می‌شود.
             تعداد کل جلسات دوره ثابت نیست و متناسب با روند یادگیری و پیشرفت
             زبان‌آموز تعیین می‌شود.
           </p>
 
-          {/* Free Consultation */}
-          <div className="mt-6 text-center">
-            <p className="text-sm md:text-base font-semibold mb-2">
+          {/* Consultation */}
+          <div className="mt-5 rounded-xl bg-[#F7F9FC] px-4 py-5 text-center md:py-6">
+            <p className="mb-2 text-sm font-bold text-[#0A2540] md:text-base">
               هنوز برای انتخاب کلاس مطمئن نیستید؟
             </p>
 
-            <p className="text-sm text-gray-600 mb-3">
-              قبل از ثبت‌نام، از مشاوره اولیه رایگان ۱۵ دقیقه‌ای استفاده کنید.
+            <p className="mb-3 text-xs text-gray-600 md:text-sm">
+              قبل از ثبت‌نام، ۱۵ دقیقه مشاوره رایگان دریافت کنید.
             </p>
 
-            <a
+            <TrackedWhatsAppLink
               href={whatsappLink(
-                "سلام، برای دریافت مشاوره اولیه رایگان درباره کلاس زبان آلمانی A2 پیام می‌دهم."
+                "سلام، برای دریافت مشاوره رایگان درباره دوره A2 پیام می‌دهم."
               )}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="دریافت مشاوره رایگان درباره دوره A2"
-              className="inline-flex items-center justify-center rounded-lg border border-[#0A2540] px-5 py-2.5 text-sm font-bold text-[#0A2540] hover:bg-[#F4F8FF] transition-colors"
+              ariaLabel="دریافت مشاوره رایگان دوره A2"
+              location="a2_consultation"
+              className="inline-flex items-center justify-center rounded-lg border border-[#0A2540] px-5 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:bg-white md:text-sm"
             >
               دریافت مشاوره رایگان
-            </a>
+            </TrackedWhatsAppLink>
           </div>
         </section>
 
         {/* FAQ */}
         <section
           dir="rtl"
-          className="max-w-4xl mx-auto mt-14 md:mt-16"
+          className="mx-auto mt-12 max-w-4xl md:mt-14"
         >
-          <h2 className="text-xl md:text-2xl font-bold mb-4">
+          <h2 className="mb-4 text-xl font-bold md:text-2xl">
             سؤالات متداول درباره کلاس زبان آلمانی A2
           </h2>
 
-          <div className="divide-y divide-gray-200">
+          <div className="divide-y divide-gray-100 border-y border-gray-100">
             {faqs.map((faq, index) => (
               <details
                 key={faq.question}
+                className="group py-3"
                 open={index === 0}
-                className="py-3 group"
               >
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-3 font-bold text-sm md:text-base text-[#0A2540]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold leading-7 text-[#0A2540] marker:hidden md:text-base">
                   <span>{faq.question}</span>
-                  <span className="text-lg transition-transform group-open:rotate-45">
+
+                  <span className="shrink-0 text-lg font-normal text-gray-400 transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="text-sm text-gray-700 leading-8 mt-3">
+                <p className="mt-2 pr-1 text-sm leading-8 text-gray-600">
                   {faq.answer}
                 </p>
               </details>
@@ -405,17 +473,17 @@ export default function A2Page() {
         {/* SEO Content */}
         <section
           dir="rtl"
-          className="mt-12 max-w-4xl mx-auto text-right"
+          className="mx-auto mt-10 max-w-4xl text-right md:mt-12"
           aria-labelledby="a2-course-guide"
         >
           <h2
             id="a2-course-guide"
-            className="text-xl md:text-2xl font-bold mb-4"
+            className="mb-4 text-xl font-bold md:text-2xl"
           >
-            کلاس زبان آلمانی A2 در اصفهان و آنلاین
+            آموزش زبان آلمانی A2 در اصفهان و آنلاین
           </h2>
 
-          <p className="text-sm md:text-base leading-8 text-gray-700 mb-5">
+          <p className="mb-5 text-sm leading-8 text-gray-600 md:text-base">
             اگر سطح A1 زبان آلمانی را گذرانده‌اید و به دنبال ادامه یادگیری
             زبان آلمانی در اصفهان هستید، دوره A2 آکادمی دویچینو برای گسترش
             دانش زبانی و تقویت توانایی ارتباط در موقعیت‌های روزمره طراحی
@@ -425,11 +493,11 @@ export default function A2Page() {
             در اصفهان یا دوره آنلاین را انتخاب کنید.
           </p>
 
-          <h3 className="text-lg md:text-xl font-bold mb-2">
+          <h3 className="mb-2 text-lg font-bold md:text-xl">
             در دوره A2 زبان آلمانی چه چیزهایی یاد می‌گیرید؟
           </h3>
 
-          <p className="text-sm md:text-base leading-8 text-gray-700 mb-5">
+          <p className="mb-5 text-sm leading-8 text-gray-600 md:text-base">
             در سطح A2، مهارت شما در استفاده از زبان آلمانی در موقعیت‌های
             روزمره گسترش پیدا می‌کند. موضوعاتی مانند صحبت درباره تجربیات
             گذشته، زندگی روزمره، سفر، کار، اوقات فراغت، علایق و برنامه‌های
@@ -439,11 +507,11 @@ export default function A2Page() {
             مکالمات روزمره را بهتر درک کنید.
           </p>
 
-          <h3 className="text-lg md:text-xl font-bold mb-2">
+          <h3 className="mb-2 text-lg font-bold md:text-xl">
             کلاس خصوصی و گروهی زبان آلمانی A2 در اصفهان
           </h3>
 
-          <p className="text-sm md:text-base leading-8 text-gray-700 mb-5">
+          <p className="mb-5 text-sm leading-8 text-gray-600 md:text-base">
             در آکادمی دویچینو امکان انتخاب بین کلاس خصوصی و گروهی زبان
             آلمانی A2 وجود دارد. کلاس خصوصی برای افرادی مناسب است که
             ترجیح می‌دهند با برنامه و سرعت متناسب با شرایط خود پیش بروند.
@@ -452,11 +520,11 @@ export default function A2Page() {
             طول می‌کشد و شهریه دوره‌ها در بسته‌های ۱۰ جلسه‌ای محاسبه می‌شود.
           </p>
 
-          <h3 className="text-lg md:text-xl font-bold mb-2">
+          <h3 className="mb-2 text-lg font-bold md:text-xl">
             محل برگزاری کلاس‌های حضوری دویچینو در اصفهان
           </h3>
 
-          <p className="text-sm md:text-base leading-8 text-gray-700 mb-5">
+          <p className="mb-5 text-sm leading-8 text-gray-600 md:text-base">
             کلاس‌های حضوری آموزش زبان آلمانی آکادمی دویچینو در محدوده
             حکیم نظامی اصفهان برگزار می‌شوند. اگر در اصفهان زندگی می‌کنید
             و به دنبال کلاس زبان آلمانی در این محدوده هستید، می‌توانید
@@ -465,11 +533,11 @@ export default function A2Page() {
             حضور در کلاس را ندارند نیز دوره آنلاین در نظر گرفته شده است.
           </p>
 
-          <h3 className="text-lg md:text-xl font-bold mb-2">
+          <h3 className="mb-2 text-lg font-bold md:text-xl">
             منابع آموزشی و پشتیبانی در طول دوره A2
           </h3>
 
-          <p className="text-sm md:text-base leading-8 text-gray-700 mb-5">
+          <p className="mb-5 text-sm leading-8 text-gray-600 md:text-base">
             در دوره A2 آکادمی دویچینو از کتاب‌های Menschen A2.1 و
             Menschen A2.2 به‌عنوان منابع آموزشی استفاده می‌شود. در کنار
             مطالعه کتاب، تمرین مهارت‌های چهارگانه، به‌ویژه شنیدن و صحبت
@@ -478,22 +546,22 @@ export default function A2Page() {
             بررسی و رفع اشکال مطرح کنند.
           </p>
 
-          <h3 className="text-lg md:text-xl font-bold mb-2">
+          <h3 className="mb-2 text-lg font-bold md:text-xl">
             مدرس دوره A2 آکادمی دویچینو
           </h3>
 
-          <p className="text-sm md:text-base leading-8 text-gray-700 mb-5">
+          <p className="mb-5 text-sm leading-8 text-gray-600 md:text-base">
             دوره‌های زبان آلمانی دویچینو با تدریس مسیح سلیمانی برگزار
             می‌شوند. در این دوره تلاش می‌شود آموزش گرامر و واژگان در کنار
             تمرین مکالمه و کاربرد عملی زبان پیش برود تا زبان‌آموز بتواند
             آموخته‌های خود را در موقعیت‌های مختلف روزمره به کار ببرد.
           </p>
 
-          <h3 className="text-lg md:text-xl font-bold mb-2">
+          <h3 className="mb-2 text-lg font-bold md:text-xl">
             بعد از پایان سطح A2 چه مسیری پیش رو دارید؟
           </h3>
 
-          <p className="text-sm md:text-base leading-8 text-gray-700">
+          <p className="text-sm leading-8 text-gray-600 md:text-base">
             پس از یادگیری مباحث سطح A2، می‌توانید مسیر آموزش زبان آلمانی
             خود را با سطح B1 ادامه دهید و برای برقراری ارتباط در موقعیت‌های
             متنوع‌تر آماده شوید. اگر هدف شما تقویت مهارت صحبت کردن است،
@@ -501,10 +569,10 @@ export default function A2Page() {
             آموزشی به شما کمک کند.
           </p>
 
-          <div className="text-sm md:text-base leading-8 mt-3">
+          <div className="mt-3 text-sm leading-8 md:text-base">
             <Link
               href="/courses/b1"
-              className="text-blue-800 underline underline-offset-4"
+              className="font-semibold text-[#0A2540] underline underline-offset-4"
             >
               آشنایی با کلاس زبان آلمانی B1
             </Link>
@@ -512,7 +580,7 @@ export default function A2Page() {
             و{" "}
             <Link
               href="/courses/conversation"
-              className="text-blue-800 underline underline-offset-4"
+              className="font-semibold text-[#0A2540] underline underline-offset-4"
             >
               دوره مکالمه زبان آلمانی
             </Link>
@@ -521,28 +589,29 @@ export default function A2Page() {
           </div>
         </section>
 
-        {/* Final Registration CTA */}
+        {/* Final CTA */}
         <section
           dir="rtl"
-          className="max-w-3xl mx-auto mt-10 mb-8 text-center"
+          className="mx-auto mb-8 mt-10 max-w-3xl border-t border-gray-100 pt-8 text-center md:mt-12"
         >
-          <h2 className="text-xl md:text-2xl font-bold mb-3">
+          <h2 className="mb-2 text-xl font-bold md:text-2xl">
             آماده ادامه یادگیری زبان آلمانی هستید؟
           </h2>
 
-          <p className="text-sm md:text-base text-gray-600 mb-5">
-            برای اطلاع از شرایط کلاس‌ها و شروع ثبت‌نام A2 با ما در ارتباط باشید.
+          <p className="mb-4 text-sm leading-7 text-gray-600">
+            برای اطلاع از زمان شروع کلاس و ثبت‌نام A2 پیام بدهید.
           </p>
 
-          <a
-            href={whatsappLink(generalMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="شروع ثبت‌نام دوره زبان آلمانی A2 در واتساپ"
-            className="inline-flex items-center justify-center bg-[#0A2540] hover:bg-[#12385c] text-white px-8 py-3 rounded-xl font-bold text-sm md:text-base transition-colors"
+          <TrackedWhatsAppLink
+            href={whatsappLink(
+              "سلام، برای ثبت‌نام دوره زبان آلمانی A2 در آکادمی دویچینو پیام می‌دهم."
+            )}
+            ariaLabel="شروع ثبت‌نام دوره A2 در واتساپ"
+            location="a2_final_cta"
+            className="inline-flex items-center justify-center rounded-lg bg-[#0A2540] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#12385c] md:text-base"
           >
-            شروع ثبت‌نام در واتساپ
-          </a>
+            شروع ثبت‌نام
+          </TrackedWhatsAppLink>
         </section>
       </div>
     </main>

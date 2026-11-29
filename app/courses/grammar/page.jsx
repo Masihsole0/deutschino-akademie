@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,6 +7,7 @@ import {
   Headphones,
   Wallet,
 } from "lucide-react";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 export const metadata = {
   title: "کلاس گرامر زبان آلمانی A1 تا B2 در اصفهان | دویچینو",
@@ -21,23 +21,31 @@ export const metadata = {
     description:
       "آموزش گرامر آلمانی از A1 تا B2، حل تمرین و رفع اشکال؛ حضوری در اصفهان و آنلاین.",
     url: "https://www.deutschino.ir/courses/grammar",
-    siteName: "آکادمی دویچینو",
+    siteName: "Deutschino",
     locale: "fa_IR",
     type: "website",
     images: [
       {
-        url: "/books5.jpg",
+        url: "https://www.deutschino.ir/books5.jpg",
         width: 900,
         height: 350,
         alt: "کلاس گرامر زبان آلمانی در آکادمی دویچینو",
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "کلاس گرامر زبان آلمانی A1 تا B2 در اصفهان | دویچینو",
+    description:
+      "آموزش گرامر آلمانی، حل تمرین و رفع اشکال در کلاس‌های حضوری و آنلاین.",
+    images: ["https://www.deutschino.ir/books5.jpg"],
+  },
 };
 
 const courseSchema = {
   "@context": "https://schema.org",
   "@type": "Course",
+  "@id": "https://www.deutschino.ir/courses/grammar#course",
   name: "دوره گرامر زبان آلمانی A1 تا B2",
   description:
     "آموزش گرامر زبان آلمانی از سطح A1 تا B2 با تمرکز بر یادگیری قواعد، حل تمرین و رفع اشکال در آکادمی دویچینو.",
@@ -45,8 +53,19 @@ const courseSchema = {
   provider: {
     "@id": "https://www.deutschino.ir/#organization",
   },
+  instructor: {
+    "@type": "Person",
+    name: "مسیح سلیمانی",
+  },
   inLanguage: "de",
   educationalLevel: "A1–B2",
+  courseMode: ["حضوری", "آنلاین"],
+  teaches: [
+    "گرامر زبان آلمانی",
+    "ساختار جمله در زبان آلمانی",
+    "حالت‌های دستوری Nominativ، Akkusativ و Dativ",
+    "گرامر سطوح A1 تا B2",
+  ],
 };
 
 const breadcrumbSchema = {
@@ -157,7 +176,6 @@ export default function GrammarPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7">
-
         {/* Logo */}
         <div className="mb-5 flex justify-center md:mb-8">
           <Link href="/" aria-label="صفحه اصلی آکادمی دویچینو">
@@ -308,17 +326,16 @@ export default function GrammarPage() {
                   هر جلسه ۱٬۰۰۰٬۰۰۰ تومان
                 </p>
 
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappLink(
                     "سلام، برای ثبت‌نام پکیج ۱۰ جلسه‌ای کلاس گرامر زبان آلمانی A1 تا B2 اطلاعات بیشتری می‌خواهم."
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ثبت‌نام کلاس گرامر زبان آلمانی"
+                  location="grammar_package"
+                  ariaLabel="ثبت‌نام کلاس گرامر زبان آلمانی"
                   className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
                 >
                   مشاوره و ثبت‌نام
-                </a>
+                </TrackedWhatsAppLink>
               </div>
             </div>
           </div>
@@ -333,17 +350,16 @@ export default function GrammarPage() {
               پیش از ثبت‌نام، ۱۵ دقیقه مشاوره رایگان دریافت کنید.
             </p>
 
-            <a
+            <TrackedWhatsAppLink
               href={whatsappLink(
                 "سلام، برای دریافت مشاوره رایگان درباره کلاس گرامر زبان آلمانی پیام می‌دهم."
               )}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="دریافت مشاوره رایگان کلاس گرامر"
+              location="grammar_consultation"
+              ariaLabel="دریافت مشاوره رایگان کلاس گرامر"
               className="inline-flex items-center justify-center rounded-lg border border-[#0A2540] px-5 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:bg-white md:text-sm"
             >
               دریافت مشاوره رایگان
-            </a>
+            </TrackedWhatsAppLink>
           </div>
         </section>
 
@@ -425,19 +441,17 @@ export default function GrammarPage() {
             برای دریافت مشاوره و اطلاع از شرایط ثبت‌نام پیام بدهید.
           </p>
 
-          <a
+          <TrackedWhatsAppLink
             href={whatsappLink(
               "سلام، برای ثبت‌نام کلاس گرامر زبان آلمانی در آکادمی دویچینو پیام می‌دهم."
             )}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="شروع ثبت‌نام کلاس گرامر در واتساپ"
+            location="grammar_final_cta"
+            ariaLabel="شروع ثبت‌نام کلاس گرامر در واتساپ"
             className="inline-flex items-center justify-center rounded-lg bg-[#0A2540] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#12385c] md:text-base"
           >
             شروع ثبت‌نام
-          </a>
+          </TrackedWhatsAppLink>
         </section>
-
       </div>
     </main>
   );

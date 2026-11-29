@@ -8,6 +8,7 @@ import {
   Headphones,
   Wallet,
 } from "lucide-react";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 export const metadata = {
   title: "کلاس زبان آلمانی B2 در اصفهان | خصوصی و گروهی | دویچینو",
@@ -24,21 +25,49 @@ export const metadata = {
     siteName: "Deutschino",
     locale: "fa_IR",
     type: "website",
+    images: [
+      {
+        url: "https://www.deutschino.ir/books4.jpg",
+        width: 900,
+        height: 350,
+        alt: "کتاب‌ها و منابع آموزش زبان آلمانی سطح B2",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "کلاس زبان آلمانی B2 در اصفهان | دویچینو",
+    description:
+      "آموزش خصوصی و گروهی زبان آلمانی B2 در اصفهان و آنلاین.",
+    images: ["https://www.deutschino.ir/books4.jpg"],
   },
 };
 
 const courseSchema = {
   "@context": "https://schema.org",
   "@type": "Course",
+  "@id": "https://www.deutschino.ir/courses/b2#course",
   name: "دوره آموزش زبان آلمانی B2",
   description:
     "آموزش زبان آلمانی سطح B2 شامل گرامر پیشرفته، واژگان، مکالمه و مهارت‌های چهارگانه، به‌صورت خصوصی و گروهی در اصفهان و آنلاین.",
   url: "https://www.deutschino.ir/courses/b2",
   inLanguage: "de",
   educationalLevel: "B2",
+  courseMode: ["حضوری", "آنلاین"],
   provider: {
     "@id": "https://www.deutschino.ir/#organization",
   },
+  instructor: {
+    "@type": "Person",
+    "@id": "https://www.deutschino.ir/#person",
+    name: "مسیح سلیمانی",
+  },
+  teaches: [
+    "گرامر پیشرفته زبان آلمانی سطح B2",
+    "واژگان و مکالمه زبان آلمانی",
+    "مهارت شنیداری و خواندن",
+    "مهارت نوشتن و صحبت کردن",
+  ],
 };
 
 const breadcrumbSchema = {
@@ -112,12 +141,22 @@ const faqs = [
   {
     question: "کلاس‌ها حضوری هستند یا آنلاین؟",
     answer:
-      "هر دو امکان وجود دارد؛ کلاس حضوری در محدوده حکیم نظامی اصفهان برگزار می‌شود.",
+      "هر دو امکان وجود دارد؛ کلاس حضوری در محدوده حکیم نظامی اصفهان برگزار می‌شود و امکان شرکت آنلاین نیز فراهم است.",
+  },
+  {
+    question: "هزینه کلاس خصوصی و گروهی B2 چقدر است؟",
+    answer:
+      "هزینه بسته خصوصی ۱۰ جلسه‌ای ۱۵ میلیون تومان و هزینه بسته گروهی ۱۰ ساعته ۶ میلیون و ۹۰۰ هزار تومان است.",
   },
   {
     question: "ظرفیت کلاس گروهی چقدر است؟",
     answer:
       "برای حفظ کیفیت آموزش، هر گروه حداکثر ۶ زبان‌آموز دارد.",
+  },
+  {
+    question: "چه منابعی در دوره B2 استفاده می‌شوند؟",
+    answer:
+      "متناسب با نیاز آموزشی زبان‌آموز از منابع سطح B2، جزوه‌های اختصاصی، تمرین‌های تکمیلی و نمونه سؤالات آزمون‌های Goethe، telc و ECL استفاده می‌شود.",
   },
   {
     question: "چه کسی کلاس‌های B2 را تدریس می‌کند؟",
@@ -149,7 +188,6 @@ export default function B2Page() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7">
-
         {/* Logo */}
         <div className="mb-5 flex justify-center md:mb-8">
           <Link href="/" aria-label="صفحه اصلی دویچینو">
@@ -274,7 +312,6 @@ export default function B2Page() {
           </p>
 
           <div className="grid grid-cols-2 gap-3 md:gap-5">
-
             {/* Private */}
             <div className="overflow-hidden rounded-xl border border-gray-200">
               <div className="border-b border-gray-100 px-2 py-3 text-center md:py-4">
@@ -302,17 +339,18 @@ export default function B2Page() {
                   هر جلسه ۱٬۵۰۰٬۰۰۰ تومان
                 </p>
 
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappLink(
                     "سلام، برای ثبت‌نام کلاس خصوصی زبان آلمانی B2 پیام می‌دهم. لطفاً درباره زمان‌بندی کلاس راهنمایی‌ام کنید."
                   )}
+                  location="b2_private"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="ثبت‌نام کلاس خصوصی B2"
+                  ariaLabel="ثبت‌نام کلاس خصوصی B2"
                   className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
                 >
                   ثبت‌نام خصوصی
-                </a>
+                </TrackedWhatsAppLink>
               </div>
             </div>
 
@@ -343,17 +381,18 @@ export default function B2Page() {
                   هر ساعت ۶۹۰٬۰۰۰ تومان
                 </p>
 
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappLink(
                     "سلام، برای ثبت‌نام کلاس گروهی زبان آلمانی B2 پیام می‌دهم. لطفاً درباره شرایط و زمان‌بندی کلاس راهنمایی‌ام کنید."
                   )}
+                  location="b2_group"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="ثبت‌نام کلاس گروهی B2"
+                  ariaLabel="ثبت‌نام کلاس گروهی B2"
                   className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
                 >
                   ثبت‌نام گروهی
-                </a>
+                </TrackedWhatsAppLink>
               </div>
             </div>
           </div>
@@ -368,17 +407,18 @@ export default function B2Page() {
               قبل از ثبت‌نام، ۱۵ دقیقه مشاوره رایگان دریافت کنید.
             </p>
 
-            <a
+            <TrackedWhatsAppLink
               href={whatsappLink(
                 "سلام، برای دریافت مشاوره رایگان درباره دوره B2 پیام می‌دهم."
               )}
+              location="b2_consultation"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="دریافت مشاوره رایگان دوره B2"
+              ariaLabel="دریافت مشاوره رایگان دوره B2"
               className="inline-flex items-center justify-center rounded-lg border border-[#0A2540] px-5 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:bg-white md:text-sm"
             >
               دریافت مشاوره رایگان
-            </a>
+            </TrackedWhatsAppLink>
           </div>
         </section>
 
@@ -388,7 +428,7 @@ export default function B2Page() {
           className="mx-auto mt-12 max-w-4xl md:mt-14"
         >
           <h2 className="mb-4 text-xl font-bold md:text-2xl">
-            سؤالات متداول
+            سؤالات متداول کلاس B2
           </h2>
 
           <div className="divide-y divide-gray-100 border-y border-gray-100">
@@ -431,18 +471,34 @@ export default function B2Page() {
             مهارت‌های چهارگانه زبان آلمانی تمرین می‌شوند.
           </p>
 
-          <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
-            کلاس زبان آلمانی B2 به‌صورت خصوصی و گروهی، حضوری در محدوده
-            حکیم نظامی اصفهان و آنلاین برگزار می‌شود. پس از پایان این
-            سطح می‌توانید با توجه به هدف خود یادگیری را ادامه دهید یا
-            در{" "}
+          <h2 className="mb-3 mt-6 text-lg font-bold md:text-xl">
+            کلاس خصوصی و گروهی زبان آلمانی B2
+          </h2>
+
+          <p className="text-sm leading-8 text-gray-600 md:text-base">
+            در کلاس خصوصی، زمان‌بندی با هماهنگی مدرس انجام می‌شود و
+            روند آموزش متناسب با نیاز زبان‌آموز پیش می‌رود. کلاس گروهی
+            نیز با برنامه‌ریزی و هماهنگی برگزار می‌شود. در هر دو شیوه،
+            تمرکز بر تقویت گرامر، واژگان، مکالمه و مهارت‌های شنیداری،
+            خواندن و نوشتن است.
+          </p>
+
+          <h2 className="mb-3 mt-6 text-lg font-bold md:text-xl">
+            منابع آموزشی و ادامه مسیر یادگیری
+          </h2>
+
+          <p className="text-sm leading-8 text-gray-600 md:text-base">
+            در دوره B2 متناسب با نیاز آموزشی از منابع سطح B2،
+            جزوه‌های اختصاصی، تمرین‌های تکمیلی و نمونه سؤالات آزمون‌های
+            Goethe، telc و ECL استفاده می‌شود. برای تقویت بیشتر مهارت
+            صحبت کردن نیز می‌توانید در{" "}
             <Link
               href="/courses/conversation"
               className="font-semibold text-[#0A2540] underline underline-offset-4"
             >
               کلاس مکالمه زبان آلمانی
             </Link>{" "}
-            مهارت صحبت کردن خود را بیشتر تقویت کنید.
+            شرکت کنید.
           </p>
         </section>
 
@@ -459,19 +515,19 @@ export default function B2Page() {
             برای اطلاع از شرایط کلاس‌ها و شروع ثبت‌نام پیام بدهید.
           </p>
 
-          <a
+          <TrackedWhatsAppLink
             href={whatsappLink(
               "سلام، برای ثبت‌نام دوره زبان آلمانی B2 در آکادمی دویچینو پیام می‌دهم."
             )}
+            location="b2_final_cta"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="شروع ثبت‌نام دوره B2 در واتساپ"
+            ariaLabel="شروع ثبت‌نام دوره B2 در واتساپ"
             className="inline-flex items-center justify-center rounded-lg bg-[#0A2540] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#12385c] md:text-base"
           >
             شروع ثبت‌نام
-          </a>
+          </TrackedWhatsAppLink>
         </section>
-
       </div>
     </main>
   );

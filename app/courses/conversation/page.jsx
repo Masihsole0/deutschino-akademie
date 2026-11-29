@@ -8,28 +8,45 @@ import {
   Headphones,
   Wallet,
 } from "lucide-react";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 export const metadata = {
   title: "کلاس مکالمه زبان آلمانی در اصفهان | خصوصی و گروهی | دویچینو",
   description:
-    "کلاس مکالمه زبان آلمانی در اصفهان و آنلاین برای سطح B1؛ با تدریس مستقیم مسیح سلیمانی، تمرین گفت‌وگو و مشاوره رایگان در آکادمی دویچینو.",
+    "کلاس مکالمه زبان آلمانی در اصفهان و آنلاین برای سطح B1؛ با تدریس مستقیم مسیح سلیمانی، تمرین گفت‌وگو، کتاب Hören Sprechen B1 و مشاوره رایگان.",
   alternates: {
     canonical: "https://www.deutschino.ir/courses/conversation",
   },
   openGraph: {
     title: "کلاس مکالمه زبان آلمانی در اصفهان | آکادمی دویچینو",
     description:
-      "تقویت مکالمه زبان آلمانی با کلاس خصوصی و گروهی، حضوری در اصفهان و آنلاین.",
+      "تقویت مکالمه زبان آلمانی با تمرین گفت‌وگو، کلاس حضوری در اصفهان و کلاس آنلاین.",
     url: "https://www.deutschino.ir/courses/conversation",
     siteName: "Deutschino",
     locale: "fa_IR",
     type: "website",
+    images: [
+      {
+        url: "https://www.deutschino.ir/conv.jpg",
+        width: 900,
+        height: 350,
+        alt: "کلاس مکالمه زبان آلمانی در آکادمی دویچینو",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "کلاس مکالمه زبان آلمانی در اصفهان | دویچینو",
+    description:
+      "تقویت مکالمه زبان آلمانی برای سطح B1 با کلاس حضوری و آنلاین.",
+    images: ["https://www.deutschino.ir/conv.jpg"],
   },
 };
 
 const courseSchema = {
   "@context": "https://schema.org",
   "@type": "Course",
+  "@id": "https://www.deutschino.ir/courses/conversation#course",
   name: "دوره مکالمه زبان آلمانی",
   description:
     "دوره مکالمه زبان آلمانی برای زبان‌آموزان سطح B1 با تمرکز بر روانی گفتار، گسترش واژگان و استفاده از زبان آلمانی در موقعیت‌های روزمره، اجتماعی و کاری؛ به‌صورت حضوری در اصفهان و آنلاین.",
@@ -37,8 +54,21 @@ const courseSchema = {
   provider: {
     "@id": "https://www.deutschino.ir/#organization",
   },
+  instructor: {
+    "@type": "Person",
+    "@id": "https://www.deutschino.ir/#person",
+    name: "مسیح سلیمانی",
+  },
   inLanguage: "de",
   educationalLevel: "B1",
+  courseMode: ["حضوری", "آنلاین"],
+  teaches: [
+    "مکالمه زبان آلمانی",
+    "روانی گفتار و جمله‌سازی",
+    "گسترش واژگان کاربردی",
+    "بیان نظرها و تجربه‌های شخصی",
+    "گفت‌وگو در موقعیت‌های روزمره و کاری",
+  ],
 };
 
 const breadcrumbSchema = {
@@ -109,9 +139,19 @@ const faqs = [
       "پیش‌نیاز این دوره سطح B1 زبان آلمانی است. اگر درباره سطح خود مطمئن نیستید، می‌توانید پیش از ثبت‌نام مشاوره بگیرید.",
   },
   {
+    question: "در کلاس مکالمه از چه منبعی استفاده می‌شود؟",
+    answer:
+      "منبع آموزشی اصلی این دوره کتاب Hören Sprechen B1 است. در کنار آن از تمرین‌های گفتاری و موضوعات متنوع برای تقویت مکالمه استفاده می‌کنیم.",
+  },
+  {
+    question: "هزینه دوره مکالمه چقدر است؟",
+    answer:
+      "هزینه بسته ۱۰ جلسه‌ای مکالمه ۱۰ میلیون تومان است. مدت هر جلسه ۶۰ دقیقه است.",
+  },
+  {
     question: "کلاس‌ها حضوری هستند یا آنلاین؟",
     answer:
-      "هر دو امکان وجود دارد؛ کلاس حضوری در محدوده حکیم نظامی اصفهان برگزار می‌شود.",
+      "هر دو امکان وجود دارد؛ کلاس حضوری در محدوده حکیم نظامی اصفهان برگزار می‌شود و امکان شرکت آنلاین نیز فراهم است.",
   },
   {
     question: "ظرفیت کلاس گروهی چقدر است؟",
@@ -148,7 +188,6 @@ export default function ConversationPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7">
-
         {/* Logo */}
         <div className="mb-5 flex justify-center md:mb-8">
           <Link href="/" aria-label="صفحه اصلی دویچینو">
@@ -299,17 +338,18 @@ export default function ConversationPage() {
                   هر جلسه ۱٬۰۰۰٬۰۰۰ تومان
                 </p>
 
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappLink(
                     "سلام، برای ثبت‌نام دوره ۱۰ جلسه‌ای مکالمه زبان آلمانی پیام می‌دهم. لطفاً درباره زمان‌بندی کلاس راهنمایی‌ام کنید."
                   )}
+                  location="conversation_registration"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="ثبت‌نام دوره مکالمه زبان آلمانی"
+                  ariaLabel="ثبت‌نام دوره مکالمه زبان آلمانی"
                   className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
                 >
                   مشاوره و ثبت‌نام
-                </a>
+                </TrackedWhatsAppLink>
               </div>
             </div>
           </div>
@@ -324,17 +364,18 @@ export default function ConversationPage() {
               قبل از ثبت‌نام، ۱۵ دقیقه مشاوره رایگان دریافت کنید.
             </p>
 
-            <a
+            <TrackedWhatsAppLink
               href={whatsappLink(
                 "سلام، برای دریافت مشاوره رایگان درباره کلاس مکالمه زبان آلمانی پیام می‌دهم."
               )}
+              location="conversation_consultation"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="دریافت مشاوره رایگان دوره مکالمه"
+              ariaLabel="دریافت مشاوره رایگان دوره مکالمه"
               className="inline-flex items-center justify-center rounded-lg border border-[#0A2540] px-5 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:bg-white md:text-sm"
             >
               دریافت مشاوره رایگان
-            </a>
+            </TrackedWhatsAppLink>
           </div>
         </section>
 
@@ -344,7 +385,7 @@ export default function ConversationPage() {
           className="mx-auto mt-12 max-w-4xl md:mt-14"
         >
           <h2 className="mb-4 text-xl font-bold md:text-2xl">
-            سؤالات متداول
+            سؤالات متداول کلاس مکالمه
           </h2>
 
           <div className="divide-y divide-gray-100 border-y border-gray-100">
@@ -388,7 +429,11 @@ export default function ConversationPage() {
             می‌شوند.
           </p>
 
-          <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
+          <h2 className="mb-3 mt-6 text-lg font-bold md:text-xl">
+            تمرین مکالمه با کتاب Hören Sprechen B1
+          </h2>
+
+          <p className="text-sm leading-8 text-gray-600 md:text-base">
             این دوره شامل ۱۰ جلسه ۶۰ دقیقه‌ای است و از کتاب
             Hören Sprechen B1 در کنار تمرین‌های گفتاری استفاده می‌شود.
             تمام جلسات مستقیماً توسط مسیح سلیمانی تدریس می‌شوند و ظرفیت
@@ -417,19 +462,19 @@ export default function ConversationPage() {
             برای اطلاع از زمان شروع کلاس و ثبت‌نام پیام بدهید.
           </p>
 
-          <a
+          <TrackedWhatsAppLink
             href={whatsappLink(
               "سلام، برای ثبت‌نام دوره مکالمه زبان آلمانی در آکادمی دویچینو پیام می‌دهم."
             )}
+            location="conversation_final_cta"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="شروع ثبت‌نام دوره مکالمه در واتساپ"
+            ariaLabel="شروع ثبت‌نام دوره مکالمه در واتساپ"
             className="inline-flex items-center justify-center rounded-lg bg-[#0A2540] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#12385c] md:text-base"
           >
             شروع ثبت‌نام
-          </a>
+          </TrackedWhatsAppLink>
         </section>
-
       </div>
     </main>
   );

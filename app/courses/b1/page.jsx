@@ -8,37 +8,66 @@ import {
   Headphones,
   Wallet,
 } from "lucide-react";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 export const metadata = {
   title: "کلاس زبان آلمانی B1 در اصفهان | خصوصی و گروهی | دویچینو",
   description:
-    "آموزش زبان آلمانی B1 در اصفهان و آنلاین؛ کلاس خصوصی و گروهی با تدریس مستقیم مسیح سلیمانی، منابع آموزشی و مشاوره رایگان.",
+    "آموزش زبان آلمانی B1 در اصفهان و آنلاین؛ کلاس خصوصی و گروهی با تدریس مستقیم مسیح سلیمانی، کتاب‌های Menschen B1.1 و B1.2 و مشاوره رایگان.",
   alternates: {
     canonical: "https://www.deutschino.ir/courses/b1",
   },
   openGraph: {
     title: "کلاس زبان آلمانی B1 در اصفهان | آکادمی دویچینو",
     description:
-      "تقویت مهارت‌های زبان آلمانی با کلاس خصوصی و گروهی، حضوری در اصفهان و آنلاین.",
+      "کلاس خصوصی و گروهی زبان آلمانی B1 با تدریس مستقیم مسیح سلیمانی، حضوری در اصفهان و آنلاین.",
     url: "https://www.deutschino.ir/courses/b1",
     siteName: "Deutschino",
     locale: "fa_IR",
     type: "website",
+    images: [
+      {
+        url: "https://www.deutschino.ir/books3.jpg",
+        width: 900,
+        height: 350,
+        alt: "کتاب‌های آموزش زبان آلمانی Menschen B1.1 و B1.2",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "کلاس زبان آلمانی B1 در اصفهان | دویچینو",
+    description:
+      "آموزش خصوصی و گروهی زبان آلمانی B1 در اصفهان و آنلاین.",
+    images: ["https://www.deutschino.ir/books3.jpg"],
   },
 };
 
 const courseSchema = {
   "@context": "https://schema.org",
   "@type": "Course",
+  "@id": "https://www.deutschino.ir/courses/b1#course",
   name: "دوره آموزش زبان آلمانی B1",
   description:
     "آموزش زبان آلمانی سطح B1 با تمرکز بر گرامر، واژگان، مکالمه و چهار مهارت اصلی؛ با استفاده از کتاب‌های Menschen B1.1 و B1.2، به‌صورت خصوصی و گروهی در اصفهان و آنلاین.",
   url: "https://www.deutschino.ir/courses/b1",
   inLanguage: "de",
   educationalLevel: "B1",
+  courseMode: ["حضوری", "آنلاین"],
   provider: {
     "@id": "https://www.deutschino.ir/#organization",
   },
+  instructor: {
+    "@type": "Person",
+    "@id": "https://www.deutschino.ir/#person",
+    name: "مسیح سلیمانی",
+  },
+  teaches: [
+    "گرامر زبان آلمانی سطح B1",
+    "واژگان و مکالمه زبان آلمانی",
+    "مهارت شنیداری و خواندن",
+    "مهارت نوشتن و صحبت کردن",
+  ],
 };
 
 const breadcrumbSchema = {
@@ -110,9 +139,19 @@ const faqs = [
       "برای شرکت در دوره B1 باید سطح A2 زبان آلمانی را گذرانده باشید و با مباحث پایه و متوسط این زبان آشنایی داشته باشید.",
   },
   {
+    question: "در دوره B1 از چه کتاب‌هایی استفاده می‌شود؟",
+    answer:
+      "منابع اصلی این دوره کتاب‌های Menschen B1.1 و Menschen B1.2 هستند. در کنار کتاب‌ها از جزوه‌ها و تمرین‌های تکمیلی نیز استفاده می‌کنیم.",
+  },
+  {
+    question: "هزینه کلاس خصوصی و گروهی B1 چقدر است؟",
+    answer:
+      "هزینه بسته ۱۰ جلسه‌ای کلاس خصوصی ۱۳ میلیون تومان و کلاس گروهی ۶ میلیون تومان است. مدت هر جلسه ۹۰ دقیقه است.",
+  },
+  {
     question: "کلاس‌ها حضوری هستند یا آنلاین؟",
     answer:
-      "هر دو امکان وجود دارد؛ کلاس حضوری در محدوده حکیم نظامی اصفهان برگزار می‌شود.",
+      "هر دو امکان وجود دارد؛ کلاس حضوری در محدوده حکیم نظامی اصفهان برگزار می‌شود و امکان شرکت آنلاین نیز فراهم است.",
   },
   {
     question: "ظرفیت کلاس گروهی چقدر است؟",
@@ -149,7 +188,6 @@ export default function B1Page() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7">
-
         {/* Logo */}
         <div className="mb-5 flex justify-center md:mb-8">
           <Link href="/" aria-label="صفحه اصلی دویچینو">
@@ -229,7 +267,7 @@ export default function B1Page() {
           className="mx-auto mt-10 max-w-4xl md:mt-12"
         >
           <h2 className="mb-4 text-xl font-bold md:text-2xl">
-            بعد از B1 چه چیزهایی یاد می‌گیرید؟
+            در سطح B1 چه چیزهایی یاد می‌گیرید؟
           </h2>
 
           <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm leading-8 text-gray-700 md:grid-cols-2 md:text-base">
@@ -273,7 +311,6 @@ export default function B1Page() {
           </p>
 
           <div className="grid grid-cols-2 gap-3 md:gap-5">
-
             {/* Private */}
             <div className="overflow-hidden rounded-xl border border-gray-200">
               <div className="border-b border-gray-100 px-2 py-3 text-center md:py-4">
@@ -301,17 +338,18 @@ export default function B1Page() {
                   هر جلسه ۱٬۳۰۰٬۰۰۰ تومان
                 </p>
 
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappLink(
                     "سلام، برای ثبت‌نام کلاس خصوصی زبان آلمانی B1 پیام می‌دهم. لطفاً درباره زمان‌بندی کلاس راهنمایی‌ام کنید."
                   )}
+                  location="b1_private"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="ثبت‌نام کلاس خصوصی B1"
+                  ariaLabel="ثبت‌نام کلاس خصوصی B1"
                   className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
                 >
                   ثبت‌نام خصوصی
-                </a>
+                </TrackedWhatsAppLink>
               </div>
             </div>
 
@@ -346,17 +384,18 @@ export default function B1Page() {
                   حداکثر ۶ نفر
                 </p>
 
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappLink(
                     "سلام، برای ثبت‌نام کلاس گروهی زبان آلمانی B1 پیام می‌دهم. لطفاً درباره زمان شروع و ظرفیت کلاس راهنمایی‌ام کنید."
                   )}
+                  location="b1_group"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="ثبت‌نام کلاس گروهی B1"
+                  ariaLabel="ثبت‌نام کلاس گروهی B1"
                   className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
                 >
                   ثبت‌نام گروهی
-                </a>
+                </TrackedWhatsAppLink>
               </div>
             </div>
           </div>
@@ -371,17 +410,18 @@ export default function B1Page() {
               قبل از ثبت‌نام، ۱۵ دقیقه مشاوره رایگان دریافت کنید.
             </p>
 
-            <a
+            <TrackedWhatsAppLink
               href={whatsappLink(
                 "سلام، برای دریافت مشاوره رایگان درباره دوره B1 پیام می‌دهم."
               )}
+              location="b1_consultation"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="دریافت مشاوره رایگان دوره B1"
+              ariaLabel="دریافت مشاوره رایگان دوره B1"
               className="inline-flex items-center justify-center rounded-lg border border-[#0A2540] px-5 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:bg-white md:text-sm"
             >
               دریافت مشاوره رایگان
-            </a>
+            </TrackedWhatsAppLink>
           </div>
         </section>
 
@@ -391,7 +431,7 @@ export default function B1Page() {
           className="mx-auto mt-12 max-w-4xl md:mt-14"
         >
           <h2 className="mb-4 text-xl font-bold md:text-2xl">
-            سؤالات متداول
+            سؤالات متداول کلاس B1
           </h2>
 
           <div className="divide-y divide-gray-100 border-y border-gray-100">
@@ -430,18 +470,37 @@ export default function B1Page() {
             دوره B1 آکادمی دویچینو برای افرادی طراحی شده که سطح A2
             زبان آلمانی را گذرانده‌اند و می‌خواهند مهارت‌های خود را
             گسترش دهند. در این سطح با واژگان بیشتر، ساختارهای گرامری
-            جدید و موضوعات متنوع‌تر آشنا می‌شوید. کلاس زبان آلمانی
+            جدید و موضوعات متنوع‌تری آشنا می‌شوید. کلاس زبان آلمانی
             در اصفهان به‌صورت حضوری در محدوده حکیم نظامی برگزار می‌شود
             و امکان شرکت آنلاین نیز وجود دارد.
           </p>
 
-          <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
-            پس از پایان B1 می‌توانید یادگیری را در{" "}
+          <h2 className="mb-3 mt-6 text-lg font-bold md:text-xl">
+            کلاس خصوصی و گروهی زبان آلمانی B1
+          </h2>
+
+          <p className="text-sm leading-8 text-gray-600 md:text-base">
+            در کلاس خصوصی، روند آموزش متناسب با سرعت یادگیری و نیازهای
+            زبان‌آموز پیش می‌رود. کلاس گروهی نیز با ظرفیت حداکثر ۶ نفر
+            برگزار می‌شود تا فرصت کافی برای تمرین و مشارکت همه افراد
+            وجود داشته باشد. هر دو نوع کلاس شامل آموزش چهار مهارت اصلی،
+            تمرین‌های تکمیلی و رفع اشکال هستند.
+          </p>
+
+          <h2 className="mb-3 mt-6 text-lg font-bold md:text-xl">
+            منابع آموزشی و ادامه مسیر یادگیری
+          </h2>
+
+          <p className="text-sm leading-8 text-gray-600 md:text-base">
+            در این دوره از کتاب‌های Menschen B1.1 و B1.2 در کنار
+            جزوه‌های اختصاصی و نمونه سؤالات آزمون‌های Goethe، telc
+            و ECL استفاده می‌شود. پس از پایان سطح B1 می‌توانید مسیر
+            یادگیری خود را در{" "}
             <Link
               href="/courses/b2"
               className="font-semibold text-[#0A2540] underline underline-offset-4"
             >
-              دوره B2
+              دوره زبان آلمانی B2
             </Link>{" "}
             ادامه دهید یا برای تقویت مهارت صحبت کردن در{" "}
             <Link
@@ -467,19 +526,19 @@ export default function B1Page() {
             برای اطلاع از زمان شروع کلاس و ثبت‌نام پیام بدهید.
           </p>
 
-          <a
+          <TrackedWhatsAppLink
             href={whatsappLink(
               "سلام، برای ثبت‌نام دوره زبان آلمانی B1 در آکادمی دویچینو پیام می‌دهم."
             )}
+            location="b1_final_cta"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="شروع ثبت‌نام دوره B1 در واتساپ"
+            ariaLabel="شروع ثبت‌نام دوره B1 در واتساپ"
             className="inline-flex items-center justify-center rounded-lg bg-[#0A2540] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#12385c] md:text-base"
           >
             شروع ثبت‌نام
-          </a>
+          </TrackedWhatsAppLink>
         </section>
-
       </div>
     </main>
   );
