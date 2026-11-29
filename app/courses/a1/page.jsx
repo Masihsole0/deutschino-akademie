@@ -8,6 +8,7 @@ import {
   Headphones,
   Wallet,
 } from "lucide-react";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 export const metadata = {
   title: "کلاس زبان آلمانی A1 در اصفهان | خصوصی و گروهی | دویچینو",
@@ -24,21 +25,55 @@ export const metadata = {
     siteName: "Deutschino",
     locale: "fa_IR",
     type: "website",
+    images: [
+      {
+        url: "https://www.deutschino.ir/books.jpg",
+        width: 900,
+        height: 350,
+        alt: "منابع آموزش زبان آلمانی A1 در آکادمی دویچینو",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "کلاس زبان آلمانی A1 در اصفهان | دویچینو",
+    description:
+      "آموزش زبان آلمانی از صفر، خصوصی و گروهی، حضوری و آنلاین.",
+    images: ["https://www.deutschino.ir/books.jpg"],
   },
 };
 
 const courseSchema = {
   "@context": "https://schema.org",
   "@type": "Course",
+  "@id": "https://www.deutschino.ir/courses/a1#course",
   name: "دوره آموزش زبان آلمانی A1",
   description:
     "آموزش زبان آلمانی از سطح صفر با تمرکز بر گرامر، واژگان، مکالمه و چهار مهارت اصلی؛ به‌صورت خصوصی و گروهی در اصفهان و آنلاین.",
   url: "https://www.deutschino.ir/courses/a1",
   inLanguage: "de",
   educationalLevel: "A1",
+  courseMode: ["حضوری", "آنلاین"],
   provider: {
     "@id": "https://www.deutschino.ir/#organization",
   },
+  instructor: {
+    "@type": "Person",
+    "@id": "https://www.deutschino.ir/#person",
+    name: "مسیح سلیمانی",
+    jobTitle: "مدرس زبان آلمانی",
+    url: "https://www.deutschino.ir/",
+    worksFor: {
+      "@id": "https://www.deutschino.ir/#organization",
+    },
+  },
+  teaches: [
+    "گرامر زبان آلمانی A1",
+    "واژگان پایه زبان آلمانی",
+    "مکالمه روزمره آلمانی",
+    "مهارت خواندن و نوشتن",
+    "مهارت شنیدن و صحبت کردن",
+  ],
 };
 
 const breadcrumbSchema = {
@@ -149,7 +184,6 @@ export default function A1Page() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7">
-
         {/* Logo */}
         <div className="mb-5 flex justify-center md:mb-8">
           <Link href="/" aria-label="صفحه اصلی دویچینو">
@@ -273,7 +307,6 @@ export default function A1Page() {
           </p>
 
           <div className="grid grid-cols-2 gap-3 md:gap-5">
-
             {/* Private */}
             <div className="overflow-hidden rounded-xl border border-gray-200">
               <div className="border-b border-gray-100 px-2 py-3 text-center md:py-4">
@@ -301,17 +334,16 @@ export default function A1Page() {
                   هر جلسه ۸۹۰ هزار تومان
                 </p>
 
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappLink(
                     "سلام، برای ثبت‌نام کلاس خصوصی زبان آلمانی A1 پیام می‌دهم. لطفاً درباره زمان‌بندی کلاس راهنمایی‌ام کنید."
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ثبت‌نام کلاس خصوصی A1"
+                  ariaLabel="ثبت‌نام کلاس خصوصی A1"
+                  location="a1_private"
                   className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
                 >
                   ثبت‌نام خصوصی
-                </a>
+                </TrackedWhatsAppLink>
               </div>
             </div>
 
@@ -346,17 +378,16 @@ export default function A1Page() {
                   حداکثر ۶ نفر
                 </p>
 
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappLink(
                     "سلام، برای ثبت‌نام کلاس گروهی زبان آلمانی A1 پیام می‌دهم. لطفاً درباره زمان شروع و ظرفیت کلاس راهنمایی‌ام کنید."
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ثبت‌نام کلاس گروهی A1"
+                  ariaLabel="ثبت‌نام کلاس گروهی A1"
+                  location="a1_group"
                   className="block w-full rounded-lg bg-[#0A2540] px-1 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#12385c] md:text-sm"
                 >
                   ثبت‌نام گروهی
-                </a>
+                </TrackedWhatsAppLink>
               </div>
             </div>
           </div>
@@ -371,17 +402,16 @@ export default function A1Page() {
               قبل از ثبت‌نام، ۱۵ دقیقه مشاوره رایگان دریافت کنید.
             </p>
 
-            <a
+            <TrackedWhatsAppLink
               href={whatsappLink(
                 "سلام، برای دریافت مشاوره رایگان درباره دوره A1 پیام می‌دهم."
               )}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="دریافت مشاوره رایگان دوره A1"
+              ariaLabel="دریافت مشاوره رایگان دوره A1"
+              location="a1_consultation"
               className="inline-flex items-center justify-center rounded-lg border border-[#0A2540] px-5 py-2 text-xs font-semibold text-[#0A2540] transition-colors hover:bg-white md:text-sm"
             >
               دریافت مشاوره رایگان
-            </a>
+            </TrackedWhatsAppLink>
           </div>
         </section>
 
@@ -427,20 +457,24 @@ export default function A1Page() {
           </h2>
 
           <p className="text-sm leading-8 text-gray-600 md:text-base">
-            دوره A1 آکادمی دویچینو برای افرادی طراحی شده که می‌خواهند
-            یادگیری زبان آلمانی را از پایه شروع کنند. در این سطح با
-            واژگان پرکاربرد، ساختار جمله، گرامر مقدماتی و مکالمات روزمره
-            آشنا می‌شوید. کلاس زبان آلمانی در اصفهان به‌صورت حضوری در
-            محدوده حکیم نظامی برگزار می‌شود و امکان شرکت آنلاین نیز وجود دارد.
+            اگر قصد دارید زبان آلمانی را از صفر یاد بگیرید، دوره A1
+            آکادمی دویچینو نقطه شروع شماست. این دوره برای زبان‌آموزان
+            مبتدی طراحی شده و شامل آموزش واژگان پرکاربرد، ساختار جمله،
+            گرامر مقدماتی و مکالمات روزمره است. در کلاس‌های آموزش زبان
+            آلمانی در اصفهان، هر چهار مهارت شنیدن، صحبت کردن، خواندن و
+            نوشتن به‌صورت هدفمند تمرین می‌شوند. امکان شرکت در کلاس حضوری
+            در محدوده حکیم نظامی اصفهان و همچنین کلاس آنلاین وجود دارد.
           </p>
 
           <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
-            پس از پایان A1 می‌توانید یادگیری را در{" "}
+            تدریس دوره توسط مسیح سلیمانی انجام می‌شود و در کنار کتاب‌های
+            آموزشی، جزوه‌ها و تمرین‌های تکمیلی نیز در اختیار زبان‌آموزان
+            قرار می‌گیرد. پس از پایان سطح A1 می‌توانید یادگیری را در{" "}
             <Link
               href="/courses/a2"
               className="font-semibold text-[#0A2540] underline underline-offset-4"
             >
-              دوره A2
+              دوره A2 زبان آلمانی
             </Link>{" "}
             ادامه دهید یا برای تقویت مهارت صحبت کردن در{" "}
             <Link
@@ -466,19 +500,17 @@ export default function A1Page() {
             برای اطلاع از زمان شروع کلاس و ثبت‌نام پیام بدهید.
           </p>
 
-          <a
+          <TrackedWhatsAppLink
             href={whatsappLink(
               "سلام، برای ثبت‌نام دوره زبان آلمانی A1 در آکادمی دویچینو پیام می‌دهم."
             )}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="شروع ثبت‌نام دوره A1 در واتساپ"
+            ariaLabel="شروع ثبت‌نام دوره A1 در واتساپ"
+            location="a1_final_cta"
             className="inline-flex items-center justify-center rounded-lg bg-[#0A2540] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#12385c] md:text-base"
           >
             شروع ثبت‌نام
-          </a>
+          </TrackedWhatsAppLink>
         </section>
-
       </div>
     </main>
   );
