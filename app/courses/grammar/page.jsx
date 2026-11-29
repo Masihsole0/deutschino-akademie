@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -415,8 +416,18 @@ export default function GrammarPage() {
 
           <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
             این دوره شامل ۱۰ جلسه ۹۰ دقیقه‌ای است و کلاس‌ها به‌صورت
-            حضوری در محدوده حکیم نظامی اصفهان و آنلاین برگزار می‌شوند.
-            اگر قصد دارید در کنار گرامر، مهارت‌های دیگر زبان آلمانی را
+            حضوری در آدرس اصفهان، خیابان آذر، خیابان خلجا، خیابان عمومی‌ها،
+            بن‌بست قاسمی، پلاک ۵۴ و همچنین آنلاین برگزار می‌شوند.
+            {" "}
+            <a
+              href="https://maps.app.goo.gl/gDKzYRhcxr3ZACZT6?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#0A2540] underline underline-offset-4"
+            >
+              مشاهده آدرس در نقشه
+            </a>
+            . اگر قصد دارید در کنار گرامر، مهارت‌های دیگر زبان آلمانی را
             نیز تقویت کنید، می‌توانید{" "}
             <Link
               href="/courses/a1"

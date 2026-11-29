@@ -1,6 +1,15 @@
 
 const websiteUrl = "https://www.deutschino.ir";
 
+const newLatitude = 32.6567661;
+const newLongitude = 51.6615963;
+
+const newAddress =
+  "خیابان آذر، خیابان خلجا، خیابان عمومی‌ها، بن‌بست قاسمی، پلاک ۵۴";
+
+const newMapUrl =
+  "https://www.google.com/maps?q=32.6567661,51.6615963";
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -58,19 +67,17 @@ export const organizationSchema = {
       telephone: "+989130061984",
       address: {
         "@type": "PostalAddress",
-        streetAddress:
-          "خیابان حکیم نظامی، بعد از چهارراه نظر، میدان کوچک ۱۰، بالای کافه قهوینه",
+        streetAddress: newAddress,
         addressLocality: "اصفهان",
         addressRegion: "اصفهان",
         addressCountry: "IR",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 32.635704,
-        longitude: 51.653748,
+        latitude: newLatitude,
+        longitude: newLongitude,
       },
-      hasMap:
-        "https://www.google.com/maps/dir/?api=1&destination=32.635704%2C51.653748",
+      hasMap: newMapUrl,
       employee: {
         "@id": `${websiteUrl}/#instructor`,
       },
