@@ -1,3 +1,4 @@
+
 const websiteUrl = "https://www.deutschino.ir";
 
 export const organizationSchema = {
@@ -7,7 +8,7 @@ export const organizationSchema = {
       "@type": "WebSite",
       "@id": `${websiteUrl}/#website`,
       name: "آکادمی دویچینو",
-      alternateName: "Deutschino Akademie",
+      alternateName: ["Deutschino Akademie", "Deutschino"],
       url: websiteUrl,
       inLanguage: "fa-IR",
       publisher: {
@@ -15,14 +16,37 @@ export const organizationSchema = {
       },
     },
     {
+      "@type": "WebPage",
+      "@id": `${websiteUrl}/#webpage`,
+      url: websiteUrl,
+      name: "آموزش زبان آلمانی در اصفهان | مسیح سلیمانی – آکادمی دویچینو",
+      description:
+        "کلاس زبان آلمانی در اصفهان و آنلاین با تدریس مستقیم مسیح سلیمانی؛ دوره‌های خصوصی و گروهی A1 تا B2، آموزش گرامر و مکالمه و آمادگی آزمون‌های زبان آلمانی.",
+      isPartOf: {
+        "@id": `${websiteUrl}/#website`,
+      },
+      about: [
+        {
+          "@id": `${websiteUrl}/#organization`,
+        },
+        {
+          "@id": `${websiteUrl}/#instructor`,
+        },
+      ],
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${websiteUrl}/mee.jpg`,
+      },
+      inLanguage: "fa-IR",
+    },
+    {
       "@type": ["EducationalOrganization", "LocalBusiness"],
       "@id": `${websiteUrl}/#organization`,
       name: "آکادمی دویچینو",
-      alternateName: "Deutschino Akademie",
+      alternateName: ["Deutschino Akademie", "Deutschino"],
       url: websiteUrl,
       description:
-        "آموزش زبان آلمانی در اصفهان و آنلاین با مسیح سلیمانی؛ کلاس‌های خصوصی و گروهی، آموزش گرامر و مکالمه و دوره‌های A1 تا B2.",
-      priceRange: "متوسط",
+        "آکادمی دویچینو برگزارکننده کلاس‌های آموزش زبان آلمانی در اصفهان و آنلاین با تدریس مسیح سلیمانی؛ شامل دوره‌های خصوصی و گروهی A1 تا B2، گرامر، مکالمه و آمادگی آزمون.",
       logo: {
         "@type": "ImageObject",
         url: `${websiteUrl}/logo.jpg`,
@@ -78,7 +102,7 @@ export const organizationSchema = {
         url: `${websiteUrl}/mee.jpg`,
       },
       description:
-        "مدرس زبان آلمانی و مدیر آکادمی دویچینو در اصفهان؛ برگزارکننده کلاس‌های حضوری و آنلاین زبان آلمانی از سطح A1 تا B2.",
+        "مدرس زبان آلمانی و مدیر آکادمی دویچینو در اصفهان؛ دارای مدرک زبان آلمانی telc B2 و برگزارکننده کلاس‌های حضوری و آنلاین از سطح A1 تا B2.",
       jobTitle: "مدرس زبان آلمانی و مدیر آکادمی دویچینو",
       worksFor: {
         "@id": `${websiteUrl}/#organization`,
@@ -88,6 +112,7 @@ export const organizationSchema = {
         name: "telc Deutsch B2",
         credentialCategory: "Language proficiency certificate",
       },
+      knowsLanguage: ["Persian", "German"],
       knowsAbout: [
         "آموزش زبان آلمانی",
         "گرامر زبان آلمانی",
@@ -96,6 +121,7 @@ export const organizationSchema = {
         "آموزش زبان آلمانی سطح A2",
         "آموزش زبان آلمانی سطح B1",
         "آموزش زبان آلمانی سطح B2",
+        "آمادگی آزمون‌های زبان آلمانی",
       ],
     },
   ],

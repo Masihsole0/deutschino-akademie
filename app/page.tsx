@@ -243,14 +243,15 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto w-full max-w-4xl">
           <h1 className="text-3xl font-extrabold leading-[1.7] tracking-tight text-white md:text-5xl md:leading-[1.6]">
-            یادگیری زبان آلمانی،
+            آموزش زبان آلمانی در اصفهان،
             <br />
             از <span className="text-amber-300">A1 تا B2</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-100 md:text-lg md:leading-9">
-            زبان آلمانی را اصولی و هدفمند، با تدریس مستقیم مسیح سلیمانی یاد بگیرید.
-            کلاس‌های خصوصی و گروهی، حضوری در اصفهان و آنلاین.
+            در آکادمی دویچینو، زبان آلمانی را با تدریس مستقیم مسیح سلیمانی
+            و به‌صورت خصوصی یا گروهی یاد بگیرید؛ کلاس‌های حضوری در اصفهان
+            و آنلاین، از سطح مبتدی تا پیشرفته.
           </p>
 
           <TrustSignals />
@@ -290,8 +291,8 @@ export default function Home() {
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
-              از تدریس مستقیم مدرس تا مسیر آموزشی هدفمند؛
-              در دویچینو می‌دانید چه کسی و چگونه به شما آموزش می‌دهد.
+              از تدریس مستقیم مسیح سلیمانی تا مسیر آموزشی هدفمند؛
+              در دویچینو می‌دانید چه کسی و چگونه به شما زبان آلمانی آموزش می‌دهد.
             </p>
           </div>
 
@@ -329,11 +330,12 @@ export default function Home() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center md:mb-12">
             <h2 className="text-2xl font-bold text-blue-950 md:text-3xl">
-              دوره‌های زبان آلمانی
+              دوره‌های آموزش زبان آلمانی
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
-              از شروع یادگیری تا سطوح پیشرفته، مسیر مناسب خودت را انتخاب کن.
+              از شروع یادگیری زبان آلمانی در سطح A1 تا سطوح پیشرفته B2،
+              مسیر مناسب خودت را انتخاب کن.
             </p>
           </div>
 
@@ -375,38 +377,66 @@ export default function Home() {
             </h3>
 
             <p className="mt-4 text-sm leading-8 text-gray-700 md:text-base md:leading-9">
-              آکادمی دویچینو برگزارکننده کلاس‌های خصوصی و گروهی زبان آلمانی
-              در اصفهان و به صورت آنلاین است. آموزش از سطح مبتدی تا B2،
-              با تمرکز بر گرامر، واژگان، شنیداری، خواندن، نوشتن و مکالمه
-              انجام می‌شود.
+              آکادمی دویچینو با مدیریت و تدریس مستقیم مسیح سلیمانی،
+              برگزارکننده کلاس زبان آلمانی در اصفهان و دوره‌های آنلاین است.
+              کلاس‌ها به‌صورت خصوصی و گروهی برگزار می‌شوند و مسیر یادگیری
+              از سطح مبتدی A1 تا سطح پیشرفته B2 را پوشش می‌دهند.
+              در این دوره‌ها، چهار مهارت اصلی زبان آلمانی شامل شنیدن،
+              صحبت کردن، خواندن و نوشتن در کنار گرامر و واژگان آموزش داده می‌شوند.
             </p>
 
             <p className="mt-3 text-sm leading-8 text-gray-700 md:text-base md:leading-9">
-              اگر قصد شروع از صفر را دارید،{" "}
-              <Link href="/courses/a1" className="font-semibold text-blue-900 underline underline-offset-4">
-                دوره A1
-              </Link>{" "}
-              مناسب شماست. برای ادامه مسیر می‌توانید دوره‌های{" "}
-              <Link href="/courses/a2" className="font-semibold text-blue-900 underline underline-offset-4">
-                A2
+              اگر قصد دارید یادگیری زبان آلمانی را از صفر شروع کنید،
+              <Link
+                href="/courses/a1"
+                className="font-semibold text-blue-900 underline underline-offset-4"
+              >
+                {" "}دوره زبان آلمانی A1
               </Link>
-              ،{" "}
-              <Link href="/courses/b1" className="font-semibold text-blue-900 underline underline-offset-4">
-                B1
-              </Link>{" "}
-              و{" "}
-              <Link href="/courses/b2" className="font-semibold text-blue-900 underline underline-offset-4">
-                B2
-              </Link>{" "}
-              را بررسی کنید. همچنین کلاس‌های{" "}
-              <Link href="/courses/conversation" className="font-semibold text-blue-900 underline underline-offset-4">
-                مکالمه
-              </Link>{" "}
-              و{" "}
-              <Link href="/courses/grammar" className="font-semibold text-blue-900 underline underline-offset-4">
-                گرامر زبان آلمانی
-              </Link>{" "}
-              برای تقویت مهارت‌های تخصصی‌تر در دسترس هستند.
+              {" "}نقطه شروع شماست. پس از آن می‌توانید مسیر آموزشی خود را
+              با
+              <Link
+                href="/courses/a2"
+                className="font-semibold text-blue-900 underline underline-offset-4"
+              >
+                {" "}دوره A2
+              </Link>
+              ،
+              <Link
+                href="/courses/b1"
+                className="font-semibold text-blue-900 underline underline-offset-4"
+              >
+                {" "}دوره B1
+              </Link>
+              {" "}و
+              <Link
+                href="/courses/b2"
+                className="font-semibold text-blue-900 underline underline-offset-4"
+              >
+                {" "}دوره B2
+              </Link>
+              {" "}ادامه دهید. برای تقویت مهارت‌های مشخص نیز کلاس‌های
+              <Link
+                href="/courses/conversation"
+                className="font-semibold text-blue-900 underline underline-offset-4"
+              >
+                {" "}مکالمه زبان آلمانی
+              </Link>
+              {" "}و
+              <Link
+                href="/courses/grammar"
+                className="font-semibold text-blue-900 underline underline-offset-4"
+              >
+                {" "}گرامر آلمانی
+              </Link>
+              {" "}در نظر گرفته شده‌اند.
+            </p>
+
+            <p className="mt-3 text-sm leading-8 text-gray-700 md:text-base md:leading-9">
+              محتوای آموزشی با استفاده از کتاب‌های اصلی، جزوه‌های اختصاصی
+              و تمرین‌های تکمیلی ارائه می‌شود. همچنین زبان‌آموزان می‌توانند
+              متناسب با هدف خود، برای مهاجرت، تحصیل، کار، مکالمه یا آمادگی
+              آزمون‌های Goethe، telc و ECL برنامه‌ریزی کنند.
             </p>
 
             <div className="mt-6">
@@ -434,7 +464,7 @@ export default function Home() {
             <h2 className="text-2xl font-bold leading-relaxed text-blue-950 md:text-3xl">
               مسیح سلیمانی
               <span className="block text-lg font-medium text-gray-500 md:mt-2">
-                مدرس زبان آلمانی در اصفهان
+                مدرس زبان آلمانی در اصفهان و مدیر آکادمی دویچینو
               </span>
             </h2>
 
@@ -444,9 +474,10 @@ export default function Home() {
               </p>
 
               <p>
-                من مسیح سلیمانی هستم؛ دانشجوی رشته‌ی فیزیوتراپی و مدرس زبان آلمانی با بیش از ۴ سال تجربه
-                تدریس در آموزشگاه‌های زبان. در آکادمی دویچینو از سطح A1 تا B2
-                همراه زبان‌آموزان هستم.
+                من مسیح سلیمانی هستم؛ مدرس زبان آلمانی و مدیر آکادمی دویچینو.
+                دارای مدرک زبان آلمانی telc B2 و بیش از ۴ سال تجربه تدریس
+                در آموزشگاه‌های زبان هستم. در دویچینو، کلاس‌های زبان آلمانی
+                از سطح A1 تا B2 را به‌صورت مستقیم برگزار می‌کنم.
               </p>
 
               <p>
@@ -455,8 +486,8 @@ export default function Home() {
               </p>
 
               <p>
-                با استفاده از جزوه‌های اختصاصی، تمرین‌های تکمیلی و پشتیبانی
-                آموزشی بین جلسات، در مسیر یادگیری همراه شما هستم.
+                با استفاده از کتاب‌های آموزشی، جزوه‌های اختصاصی، تمرین‌های
+                تکمیلی و پشتیبانی آموزشی بین جلسات، در مسیر یادگیری همراه شما هستم.
               </p>
 
               <p>
@@ -478,7 +509,7 @@ export default function Home() {
           <div className="shrink-0">
             <img
               src="/mee.jpg"
-              alt="مسیح سلیمانی، مدرس زبان آلمانی در آکادمی دویچینو اصفهان"
+              alt="مسیح سلیمانی، مدرس زبان آلمانی و مدیر آکادمی دویچینو در اصفهان"
               width={320}
               height={320}
               loading="lazy"
@@ -537,7 +568,7 @@ export default function Home() {
                       style={{ border: 0, pointerEvents: "none" }}
                       loading="lazy"
                       referrerPolicy="strict-origin-when-cross-origin"
-                      title="موقعیت آکادمی دویچینو"
+                      title="موقعیت آکادمی دویچینو در اصفهان"
                     />
                   </div>
 
