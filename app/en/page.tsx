@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import Reviews from "../components/Reviews";
+import Reviews from "../components/reviews";
 
 export const metadata: Metadata = {
   title: "Online German Lessons in English | A1–B2 | Deutschino",
