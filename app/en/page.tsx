@@ -1,4 +1,6 @@
+
 import type { Metadata } from "next";
+import Reviews from "../components/Reviews";
 
 export const metadata: Metadata = {
   title: "Online German Lessons in English | A1–B2 | Deutschino",
@@ -70,7 +72,7 @@ const benefits = [
 export default function EnglishHomePage() {
   return (
     <main lang="en" dir="ltr" className="min-h-screen overflow-x-hidden bg-white">
-      {/* NAVBAR — English version, using the same white and navy visual style */}
+      {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <a href="/en" className="text-xl font-extrabold tracking-tight text-blue-950">
@@ -98,7 +100,7 @@ export default function EnglishHomePage() {
             Learn German with confidence,
             <br />
             from <span className="text-amber-300">A1 to B2</span>
-            </h1>
+          </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-100 md:text-lg md:leading-9">
             Learn German step by step with Masih Soleimani. Private, one-to-one online lessons taught in English for learners around the world.
           </p>
@@ -264,6 +266,9 @@ export default function EnglishHomePage() {
           </div>
         </div>
       </section>
+
+      {/* REVIEWS */}
+      <Reviews />
 
       {/* PRICE */}
       <section className="bg-white px-5 py-16 md:py-20">
