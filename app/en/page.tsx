@@ -256,16 +256,8 @@ export default function EnglishHomePage() {
     <main
       lang="en"
       dir="ltr"
-      className="english-site min-h-screen overflow-x-hidden bg-white text-left"
+      className="min-h-screen overflow-x-hidden bg-white"
     >
-      <style>{`
-        main.english-site,
-        main.english-site * {
-          direction: ltr !important;
-          text-align: left !important;
-        }
-      `}</style>
-
       {/* NAVBAR */}
       <header className="w-full bg-white px-3 py-2">
         <div className="flex flex-col items-center">
@@ -340,7 +332,7 @@ export default function EnglishHomePage() {
       </header>
 
       {/* HERO */}
-      <section className="relative flex min-h-[590px] items-center justify-center overflow-hidden px-6 py-12 md:min-h-[650px] md:py-14">
+      <section className="relative flex min-h-[590px] items-center justify-center overflow-hidden px-6 py-12 text-center md:min-h-[650px] md:py-14">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/germany.jpg')" }}
@@ -364,7 +356,7 @@ export default function EnglishHomePage() {
 
           <TrustSignals />
 
-          <div className="mt-6 flex flex-col items-start justify-center gap-5 sm:flex-row">
+          <div className="mt-6 flex flex-col items-center justify-center gap-5 sm:flex-row">
             <a
               href={whatsappUrl}
               onClick={() => trackEvent("whatsapp_click", "hero")}
@@ -394,15 +386,15 @@ export default function EnglishHomePage() {
       {/* WHY DEUTSCHINO */}
       <section
         id="why-us"
-        className="bg-white px-6 py-20 md:py-24"
+        className="scroll-mt-[-40px] bg-white px-6 py-20 md:py-24"
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mb-12">
+          <div className="mb-12 text-center">
             <h2 className="text-2xl font-bold text-blue-950 md:text-3xl">
               Why choose Deutschino Academy?
             </h2>
 
-            <p className="mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
               From direct teaching by Masih Soleimani to a structured
               learning path, you know exactly who teaches you and how
               your German lessons are organised.
@@ -413,7 +405,7 @@ export default function EnglishHomePage() {
             {benefits.map((benefit) => (
               <article
                 key={benefit.title}
-                className="rounded-xl border border-blue-800 bg-blue-900 p-4 transition duration-300 hover:-translate-y-1 hover:bg-blue-800 hover:shadow-lg sm:rounded-2xl sm:p-6"
+                className="rounded-xl border border-blue-800 bg-blue-900 p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-blue-800 hover:shadow-lg sm:rounded-2xl sm:p-6"
               >
                 <div className="mb-4 text-3xl">{benefit.icon}</div>
 
@@ -433,15 +425,15 @@ export default function EnglishHomePage() {
       {/* COURSES */}
       <section
         id="courses"
-        className="bg-gray-50 px-5 py-20 md:py-24"
+        className="scroll-mt-[-110px] bg-gray-50 px-5 py-20 md:py-24"
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mb-10 md:mb-12">
+          <div className="mb-10 text-center md:mb-12">
             <h2 className="text-2xl font-bold text-blue-950 md:text-3xl">
               German courses from A1 to B2
             </h2>
 
-            <p className="mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
               Whether you are a complete beginner or already know some
               German, choose the level that matches your current skills
               and learning goals.
@@ -487,7 +479,7 @@ export default function EnglishHomePage() {
           </div>
 
           {/* SEO CONTENT */}
-          <div className="mx-auto mt-12 max-w-4xl">
+          <div className="mx-auto mt-12 max-w-4xl text-left">
             <h3 className="text-xl font-bold text-blue-950 md:text-2xl">
               Private online German lessons taught in English
             </h3>
@@ -534,14 +526,14 @@ export default function EnglishHomePage() {
       {/* ABOUT TEACHER */}
       <section
         id="about"
-        className="bg-white px-6 py-20 md:py-24"
+        className="scroll-mt-[-140px] bg-white px-6 py-20 md:py-24"
       >
-        <div className="mx-auto flex max-w-6xl flex-col-reverse items-start gap-10 md:flex-row md:gap-16">
-          <div className="flex-1">
+        <div className="mx-auto flex max-w-6xl flex-col-reverse items-center gap-10 md:flex-row md:gap-16">
+          <div className="flex-1 text-center md:text-left">
             <h2 className="text-2xl font-bold leading-relaxed text-blue-950 md:text-3xl">
               Masih Soleimani
 
-              <span className="mt-2 block text-lg font-medium text-gray-500">
+              <span className="block text-lg font-medium text-gray-500 md:mt-2">
                 German language teacher and founder of Deutschino Academy
               </span>
             </h2>
@@ -604,15 +596,15 @@ export default function EnglishHomePage() {
       {/* FAQ */}
       <section
         id="faq"
-        className="bg-gray-50 px-5 py-20 md:py-24"
+        className="scroll-mt-20 bg-gray-50 px-5 py-20 md:py-24"
       >
         <div className="mx-auto max-w-4xl">
-          <div className="mb-10">
+          <div className="mb-10 text-center">
             <h2 className="text-2xl font-bold text-blue-950 md:text-3xl">
               Frequently asked questions about online German lessons
             </h2>
 
-            <p className="mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
               Find out more about our online German courses, teaching
               method, prices and lessons.
             </p>
@@ -642,7 +634,7 @@ export default function EnglishHomePage() {
             ))}
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 text-center">
             <a
               href={whatsappUrl}
               onClick={() => trackEvent("whatsapp_click", "faq")}
@@ -664,7 +656,7 @@ export default function EnglishHomePage() {
       {/* FOOTER */}
       <footer
         id="contact"
-        className="relative overflow-hidden bg-blue-950 text-white"
+        className="relative scroll-mt-[-80px] overflow-hidden bg-blue-950 text-white"
       >
         <img
           src="/footer-bg.png"
@@ -679,7 +671,7 @@ export default function EnglishHomePage() {
         <div className="relative mx-auto max-w-6xl px-6 py-12">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
             {/* CONTACT */}
-            <div>
+            <div className="text-left">
               <h2 className="mb-6 text-xl font-bold">
                 Contact information
               </h2>
@@ -754,8 +746,8 @@ export default function EnglishHomePage() {
             </div>
 
             {/* ACADEMY */}
-            <div className="flex flex-col items-start justify-center">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col items-center justify-center md:items-start">
+              <div className="flex flex-col items-center gap-3 md:flex-row">
                 <Image
                   src="/logo.jpg"
                   alt="Deutschino Academy logo"
@@ -764,7 +756,7 @@ export default function EnglishHomePage() {
                   className="h-20 w-20 object-contain"
                 />
 
-                <div>
+                <div className="text-center md:text-left">
                   <h2 className="text-xl font-bold md:text-2xl">
                     Deutschino Academy
                   </h2>
@@ -775,7 +767,7 @@ export default function EnglishHomePage() {
                 </div>
               </div>
 
-              <p className="mt-5 max-w-md text-sm leading-8 text-blue-100">
+              <p className="mt-5 max-w-md text-center text-sm leading-8 text-blue-100 md:text-left">
                 Learn German from beginner to upper-intermediate level
                 with direct teaching, structured materials and practical
                 online lessons in English.
@@ -792,7 +784,7 @@ export default function EnglishHomePage() {
           </div>
 
           {/* COPYRIGHT */}
-          <div className="mt-10 border-t border-white/10 pt-5 text-xs text-blue-200">
+          <div className="mt-10 border-t border-white/10 pt-5 text-center text-xs text-blue-200">
             © 2026 Deutschino Academy | All rights reserved.
           </div>
         </div>
