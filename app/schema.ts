@@ -1,5 +1,5 @@
 
-const websiteUrl = "https://deutschino.ir";
+const websiteUrl = "https://www.deutschino.ir";
 
 const newLatitude = 32.6567661;
 const newLongitude = 51.6615963;
@@ -11,7 +11,7 @@ const newMapUrl =
   "https://www.google.com/maps?q=32.6567661,51.6615963";
 
 const organizationId = `${websiteUrl}/#organization`;
-const instructorId = `${websiteUrl}/#instructor`;
+const instructorId = `${websiteUrl}/#person`;
 const websiteId = `${websiteUrl}/#website`;
 
 export const organizationSchema = {

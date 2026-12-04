@@ -31,8 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? {
           alternates: {
             languages: {
-              en: `${baseUrl}/en`,
               fa: `${baseUrl}/`,
+              en: `${baseUrl}/en`,
+              "x-default": `${baseUrl}/en`,
             },
           },
         }

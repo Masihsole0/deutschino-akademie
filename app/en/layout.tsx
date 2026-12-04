@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { englishPageSchema } from "../schema";
 
-const siteUrl = "https://deutschino.ir";
+const siteUrl = "https://www.deutschino.ir";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

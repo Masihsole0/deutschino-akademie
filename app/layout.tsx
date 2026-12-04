@@ -6,7 +6,7 @@ import { Vazirmatn } from "next/font/google";
 import { organizationSchema } from "./schema";
 
 const GA_ID = "G-D1F86JPJC0";
-const siteUrl = "https://deutschino.ir";
+const siteUrl = "https://www.deutschino.ir";
 
 const vazir = Vazirmatn({
   subsets: ["arabic"],
@@ -35,15 +35,6 @@ export const metadata: Metadata = {
 
   creator: "مسیح سلیمانی",
   publisher: "آکادمی دویچینو",
-
-  alternates: {
-    canonical: "/",
-    languages: {
-      fa: "/",
-      en: "/en",
-      "x-default": "/en",
-    },
-  },
 
   robots: {
     index: true,
@@ -80,7 +71,6 @@ export const metadata: Metadata = {
     siteName: "آکادمی دویچینو",
     title: siteTitle,
     description: siteDescription,
-    url: "/",
     images: [
       {
         url: "/mee.jpg",
