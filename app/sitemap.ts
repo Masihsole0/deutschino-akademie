@@ -6,12 +6,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const pages = [
     "/",
+    "/en",
+
     "/courses/a1",
     "/courses/a2",
     "/courses/b1",
     "/courses/b2",
     "/courses/grammar",
     "/courses/conversation",
+
     "/blog",
     "/blog/learn-german-from-zero",
     "/blog/how-long-to-learn-german",
@@ -23,6 +26,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return pages.map((page) => ({
     url: `${baseUrl}${page}`,
-    lastModified: new Date(),
+
+    ...(page === "/" || page === "/en"
+      ? {
+          alternates: {
+            languages: {
+              en: `${baseUrl}/en`,
+              fa: `${baseUrl}/`,
+            },
+          },
+        }
+      : {}),
   }));
 }

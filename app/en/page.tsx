@@ -144,11 +144,12 @@ function TrustSignals() {
 }
 
 export default function EnglishHomePage() {
-  const whatsappUrl =
-    "https://wa.me/989130061984?text=" +
-    encodeURIComponent(
-      "Hello Masih! I'm interested in private online German lessons in English. Could you please share the available times?"
-    );
+  const getWhatsAppUrl = (message: string) =>
+    `https://wa.me/989130061984?text=${encodeURIComponent(message)}`;
+
+  const whatsappUrl = getWhatsAppUrl(
+    "Hello Masih! I'm interested in private online German lessons in English. Could you please share the available times?"
+  );
 
   const trackEvent = (eventName: string, location: string) => {
     if (typeof window !== "undefined" && window.gtag) {
@@ -209,6 +210,44 @@ export default function EnglishHomePage() {
     },
   ];
 
+  const faqs = [
+    {
+      question: "Can I learn German online from another country?",
+      answer:
+        "Yes. Deutschino Academy offers private online German lessons for learners worldwide. You can study from home regardless of your country or location.",
+    },
+    {
+      question: "Are German lessons taught in English?",
+      answer:
+        "Yes. Lessons are taught directly by Masih Soleimani, with explanations in English to help international learners understand German grammar, vocabulary and communication.",
+    },
+    {
+      question: "Which German levels do you teach?",
+      answer:
+        "Courses are available from A1 to B2. Beginners can start from zero and progress through the levels with a structured learning programme.",
+    },
+    {
+      question: "Are the lessons private or group classes?",
+      answer:
+        "The international online programme currently offers private one-to-one lessons, allowing the teaching pace and content to be adapted to your goals.",
+    },
+    {
+      question: "How much does a private German lesson cost?",
+      answer:
+        "A private online German lesson costs €15 for 60 minutes.",
+    },
+    {
+      question: "Can I prepare for Goethe or telc exams?",
+      answer:
+        "Yes. Lessons can include exam preparation, practice exercises and learning materials for recognised German examinations such as Goethe and telc.",
+    },
+    {
+      question: "Who will teach my German lessons?",
+      answer:
+        "All lessons are taught directly by Masih Soleimani, a German language teacher with a telc B2 certificate and more than four years of teaching experience.",
+    },
+  ];
+
   return (
     <main
       lang="en"
@@ -240,33 +279,68 @@ export default function EnglishHomePage() {
             aria-label="Main navigation"
             className="mt-2 flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-3 border-t border-gray-100 pt-3"
           >
-            <a href="#why-us" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
+            <a
+              href="#why-us"
+              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
+            >
               Why Deutschino?
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a href="#about" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
+            <a
+              href="#courses"
+              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
+            >
+              Courses
+            </a>
+
+            <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
+
+            <a
+              href="#about"
+              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
+            >
               About the teacher
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a href="#reviews" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
+            <a
+              href="#reviews"
+              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
+            >
               Student reviews
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a href="#contact" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
+            <a
+              href="#faq"
+              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
+            >
+              FAQ
+            </a>
+
+            <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
+
+            <a
+              href="#contact"
+              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
+            >
               Contact
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a href="/" className="text-sm font-medium text-gray-500 underline underline-offset-4 transition hover:text-blue-950">
+            <Link
+              href="/"
+              hrefLang="fa"
+              lang="fa"
+              className="text-sm font-medium text-gray-500 underline underline-offset-4 transition hover:text-blue-950"
+            >
               فارسی
-            </a>
+            </Link>
           </nav>
         </div>
       </header>
@@ -392,33 +466,41 @@ export default function EnglishHomePage() {
             dir="ltr"
             className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"
           >
-            {courses.map((course) => (
-              <article
-                key={course.title}
-                className="flex flex-col rounded-xl border border-gray-200 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md sm:rounded-2xl sm:p-6"
-              >
-                <h3 className="text-base font-bold text-blue-950 sm:text-xl">
-                  {course.title}
-                </h3>
+            {courses.map((course) => {
+              const courseMessage =
+                `Hello Masih! I'm interested in private online German lessons at level ${course.title}. Could you please share the available times?`;
 
-                <p className="mt-3 flex-1 text-sm leading-7 text-gray-600 sm:text-base">
-                  {course.description}
-                </p>
-
-                <p className="mt-3 text-sm font-bold leading-7 text-blue-900">
-                  €15 / 60-minute lesson
-                </p>
-
-                <a
-                  href={`${whatsappUrl}%0A%0AI'm interested in level ${course.title}.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-950 px-3 py-2 text-sm font-medium text-white transition hover:bg-blue-800 sm:rounded-xl sm:py-3"
+              return (
+                <article
+                  key={course.title}
+                  className="flex flex-col rounded-xl border border-gray-200 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md sm:rounded-2xl sm:p-6"
                 >
-                  Ask about {course.title}
-                </a>
-              </article>
-            ))}
+                  <h3 className="text-base font-bold text-blue-950 sm:text-xl">
+                    German {course.title} Course
+                  </h3>
+
+                  <p className="mt-3 flex-1 text-sm leading-7 text-gray-600 sm:text-base">
+                    {course.description}
+                  </p>
+
+                  <p className="mt-3 text-sm font-bold leading-7 text-blue-900">
+                    €15 / 60-minute lesson
+                  </p>
+
+                  <a
+                    href={getWhatsAppUrl(courseMessage)}
+                    onClick={() =>
+                      trackEvent("whatsapp_click", `course_${course.title}`)
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-950 px-3 py-2 text-sm font-medium text-white transition hover:bg-blue-800 sm:rounded-xl sm:py-3"
+                  >
+                    Ask about {course.title}
+                  </a>
+                </article>
+              );
+            })}
           </div>
 
           {/* SEO CONTENT */}
@@ -475,6 +557,7 @@ export default function EnglishHomePage() {
           <div className="flex-1 text-center md:text-left">
             <h2 className="text-2xl font-bold leading-relaxed text-blue-950 md:text-3xl">
               Masih Soleimani
+
               <span className="block text-lg font-medium text-gray-500 md:mt-2">
                 German language teacher and founder of Deutschino Academy
               </span>
@@ -523,14 +606,69 @@ export default function EnglishHomePage() {
           </div>
 
           <div className="shrink-0">
-            <img
+            <Image
               src="/mee.jpg"
               alt="Masih Soleimani, German language teacher and founder of Deutschino Academy"
               width={320}
               height={320}
-              loading="lazy"
+              sizes="(max-width: 768px) 256px, 320px"
               className="h-64 w-64 rounded-full object-cover shadow-md md:h-80 md:w-80"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section
+        id="faq"
+        className="scroll-mt-20 bg-gray-50 px-5 py-20 md:py-24"
+      >
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-10 text-center">
+            <h2 className="text-2xl font-bold text-blue-950 md:text-3xl">
+              Frequently asked questions about online German lessons
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-gray-600 md:text-base">
+              Find out more about our online German courses, teaching
+              method, prices and lessons.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {faqs.map((faq, index) => (
+              <details
+                key={faq.question}
+                className="group rounded-xl border border-gray-200 bg-white p-5 transition hover:border-blue-200"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold leading-7 text-blue-950 md:text-base">
+                  <span>{faq.question}</span>
+
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-xl text-blue-700 transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+
+                <p className="mt-4 border-t border-gray-100 pt-4 text-sm leading-8 text-gray-600">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <a
+              href={whatsappUrl}
+              onClick={() => trackEvent("whatsapp_click", "faq")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-950 px-7 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+            >
+              Ask another question
+            </a>
           </div>
         </div>
       </section>
@@ -586,7 +724,7 @@ export default function EnglishHomePage() {
                       style={{ border: 0 }}
                       loading="lazy"
                       referrerPolicy="strict-origin-when-cross-origin"
-                      title="Deutschino Academy location in Isfahan"
+                      title="Deutschino Academy location in Isfahan, Iran"
                     />
                   </div>
 
@@ -666,6 +804,7 @@ export default function EnglishHomePage() {
 
               <Link
                 href="/"
+                hrefLang="fa"
                 className="mt-5 text-sm text-blue-200 underline underline-offset-4 transition hover:text-white"
               >
                 Visit the Persian website
