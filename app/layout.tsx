@@ -6,6 +6,7 @@ import { Vazirmatn } from "next/font/google";
 import { organizationSchema } from "./schema";
 
 const GA_ID = "G-D1F86JPJC0";
+const siteUrl = "https://deutschino.ir";
 
 const vazir = Vazirmatn({
   subsets: ["arabic"],
@@ -18,7 +19,7 @@ const siteDescription =
   "کلاس زبان آلمانی در اصفهان و آنلاین با تدریس مستقیم مسیح سلیمانی؛ دوره‌های خصوصی و گروهی A1 تا B2، آموزش گرامر و مکالمه و آمادگی آزمون‌های زبان آلمانی.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.deutschino.ir"),
+  metadataBase: new URL(siteUrl),
 
   title: siteTitle,
   description: siteDescription,
@@ -28,12 +29,21 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "مسیح سلیمانی",
-      url: "https://www.deutschino.ir",
+      url: siteUrl,
     },
   ],
 
   creator: "مسیح سلیمانی",
   publisher: "آکادمی دویچینو",
+
+  alternates: {
+    canonical: "/",
+    languages: {
+      fa: "/",
+      en: "/en",
+      "x-default": "/en",
+    },
+  },
 
   robots: {
     index: true,
@@ -83,12 +93,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: [
-      {
-        url: "/mee.jpg",
-        alt: "مسیح سلیمانی، مدرس زبان آلمانی و مدیر آکادمی دویچینو",
-      },
-    ],
+    images: ["/mee.jpg"],
   },
 };
 
@@ -118,7 +123,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: JSON.stringify(organizationSchema).replace(
+              /</g,
+              "\\u003c"
+            ),
           }}
         />
 

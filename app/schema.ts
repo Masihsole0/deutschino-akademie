@@ -1,5 +1,5 @@
 
-const websiteUrl = "https://www.deutschino.ir";
+const websiteUrl = "https://deutschino.ir";
 
 const newLatitude = 32.6567661;
 const newLongitude = 51.6615963;
@@ -10,18 +10,22 @@ const newAddress =
 const newMapUrl =
   "https://www.google.com/maps?q=32.6567661,51.6615963";
 
+const organizationId = `${websiteUrl}/#organization`;
+const instructorId = `${websiteUrl}/#instructor`;
+const websiteId = `${websiteUrl}/#website`;
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": `${websiteUrl}/#website`,
+      "@id": websiteId,
       name: "آکادمی دویچینو",
-      alternateName: ["Deutschino Akademie", "Deutschino"],
+      alternateName: ["Deutschino Academy", "Deutschino"],
       url: websiteUrl,
       inLanguage: "fa-IR",
       publisher: {
-        "@id": `${websiteUrl}/#organization`,
+        "@id": organizationId,
       },
     },
     {
@@ -32,15 +36,11 @@ export const organizationSchema = {
       description:
         "کلاس زبان آلمانی در اصفهان و آنلاین با تدریس مستقیم مسیح سلیمانی؛ دوره‌های خصوصی و گروهی A1 تا B2، آموزش گرامر و مکالمه و آمادگی آزمون‌های زبان آلمانی.",
       isPartOf: {
-        "@id": `${websiteUrl}/#website`,
+        "@id": websiteId,
       },
       about: [
-        {
-          "@id": `${websiteUrl}/#organization`,
-        },
-        {
-          "@id": `${websiteUrl}/#instructor`,
-        },
+        { "@id": organizationId },
+        { "@id": instructorId },
       ],
       primaryImageOfPage: {
         "@type": "ImageObject",
@@ -50,9 +50,9 @@ export const organizationSchema = {
     },
     {
       "@type": ["EducationalOrganization", "LocalBusiness"],
-      "@id": `${websiteUrl}/#organization`,
+      "@id": organizationId,
       name: "آکادمی دویچینو",
-      alternateName: ["Deutschino Akademie", "Deutschino"],
+      alternateName: ["Deutschino Academy", "Deutschino"],
       url: websiteUrl,
       description:
         "آکادمی دویچینو برگزارکننده کلاس‌های آموزش زبان آلمانی در اصفهان و آنلاین با تدریس مسیح سلیمانی؛ شامل دوره‌های خصوصی و گروهی A1 تا B2، گرامر، مکالمه و آمادگی آزمون.",
@@ -79,7 +79,7 @@ export const organizationSchema = {
       },
       hasMap: newMapUrl,
       employee: {
-        "@id": `${websiteUrl}/#instructor`,
+        "@id": instructorId,
       },
       areaServed: [
         {
@@ -95,12 +95,12 @@ export const organizationSchema = {
         "@type": "ContactPoint",
         telephone: "+989130061984",
         contactType: "customer service",
-        availableLanguage: ["Persian", "German"],
+        availableLanguage: ["Persian", "German", "English"],
       },
     },
     {
       "@type": "Person",
-      "@id": `${websiteUrl}/#instructor`,
+      "@id": instructorId,
       name: "مسیح سلیمانی",
       alternateName: "Masih Soleimani",
       url: websiteUrl,
@@ -112,14 +112,14 @@ export const organizationSchema = {
         "مدرس زبان آلمانی و مدیر آکادمی دویچینو در اصفهان؛ دارای مدرک زبان آلمانی telc B2 و برگزارکننده کلاس‌های حضوری و آنلاین از سطح A1 تا B2.",
       jobTitle: "مدرس زبان آلمانی و مدیر آکادمی دویچینو",
       worksFor: {
-        "@id": `${websiteUrl}/#organization`,
+        "@id": organizationId,
       },
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
         name: "telc Deutsch B2",
         credentialCategory: "Language proficiency certificate",
       },
-      knowsLanguage: ["Persian", "German"],
+      knowsLanguage: ["Persian", "German", "English"],
       knowsAbout: [
         "آموزش زبان آلمانی",
         "گرامر زبان آلمانی",
@@ -130,6 +130,32 @@ export const organizationSchema = {
         "آموزش زبان آلمانی سطح B2",
         "آمادگی آزمون‌های زبان آلمانی",
       ],
+    },
+  ],
+};
+
+export const englishPageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${websiteUrl}/en#webpage`,
+      url: `${websiteUrl}/en`,
+      name: "Online German Lessons with a Private Tutor | Deutschino",
+      description:
+        "Learn German online from A1 to B2 with Masih Soleimani. Personalised one-to-one German lessons taught in English for students worldwide.",
+      isPartOf: {
+        "@id": websiteId,
+      },
+      about: [
+        { "@id": organizationId },
+        { "@id": instructorId },
+      ],
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${websiteUrl}/mee.jpg`,
+      },
+      inLanguage: "en",
     },
   ],
 };

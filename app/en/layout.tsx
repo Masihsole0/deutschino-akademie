@@ -1,7 +1,8 @@
 
 import type { Metadata } from "next";
+import { englishPageSchema } from "../schema";
 
-const siteUrl = "https://www.deutschino.ir";
+const siteUrl = "https://deutschino.ir";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -94,5 +95,19 @@ export default function EnglishLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(englishPageSchema).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
+    </>
+  );
 }
