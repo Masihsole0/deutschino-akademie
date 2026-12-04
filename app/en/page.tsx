@@ -238,7 +238,7 @@ export default function EnglishHomePage() {
     {
       question: "How much does a private German lesson cost?",
       answer:
-        "Each private online lesson lasts 60 minutes. A1 costs €15, A2 costs €18, B1 costs €20 and B2 costs €25 per lesson.",
+        "Each private online lesson lasts 90 minutes. A1 costs €15, A2 costs €18, B1 costs €20 and B2 costs €25 per lesson.",
     },
     {
       question: "Can I prepare for Goethe or telc exams?",
@@ -378,7 +378,7 @@ export default function EnglishHomePage() {
           </div>
 
           <p className="mt-5 text-sm font-semibold text-white">
-            Private lessons from €15 / 60 minutes
+            Private lessons from €15 / 90 minutes
           </p>
         </div>
       </section>
@@ -443,7 +443,7 @@ export default function EnglishHomePage() {
           <div dir="ltr" className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {courses.map((course) => {
               const courseMessage =
-                `Hello Masih! I'm interested in private online German lessons at level ${course.title}. I understand the price is €${course.price} for a 60-minute lesson. Could you please share the available times?`;
+                `Hello Masih! I'm interested in private online German lessons at level ${course.title}. I understand the price is €${course.price} for a 90-minute lesson. Could you please share the available times?`;
 
               return (
                 <article
@@ -459,7 +459,7 @@ export default function EnglishHomePage() {
                   </p>
 
                   <p className="mt-3 text-sm font-bold leading-7 text-blue-900">
-                    €{course.price} / 60-minute lesson
+                    €{course.price} / 90-minute lesson
                   </p>
 
                   <a
