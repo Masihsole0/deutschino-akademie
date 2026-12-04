@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { Vazirmatn } from "next/font/google";
 import { organizationSchema } from "./schema";
+import LanguageDirection from "./LanguageDirection";
 
 const GA_ID = "G-D1F86JPJC0";
 const siteUrl = "https://www.deutschino.ir";
@@ -95,6 +96,8 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body className={vazir.className}>
+        <LanguageDirection />
+
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
           strategy="afterInteractive"
