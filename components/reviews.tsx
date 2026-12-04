@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -8,10 +7,7 @@ type Review = {
   full_name: string;
   comment: string;
   comment_en?: string | null;
-<<<<<<< HEAD
-=======
   translation_status?: string | null;
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
   level: string;
   avatar_url: string | null;
 };
@@ -78,17 +74,7 @@ function normalizePhone(value: string): string {
 
 export default function Reviews() {
   const pathname = usePathname();
-<<<<<<< HEAD
-
-  const isEnglish =
-    pathname === "/en" || pathname.startsWith("/en/");
-
-  // انتخاب خودکار متن فارسی یا انگلیسی
-  const tr = (fa: string, en: string) =>
-    isEnglish ? en : fa;
-=======
-  const isEnglish = pathname.startsWith("/en");
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
+  const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
 
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
@@ -209,11 +195,7 @@ export default function Reviews() {
         });
 
         if (!response.ok) {
-<<<<<<< HEAD
-          throw new Error(`Reviews request failed: ${response.status}`);
-=======
           throw new Error(`Reviews error: ${response.status}`);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
         }
 
         const data: Review[] = await response.json();
@@ -244,9 +226,6 @@ export default function Reviews() {
     };
   }, []);
 
-<<<<<<< HEAD
-  // تشخیص نظرات طولانی برای نمایش ادامه مطلب
-=======
   // اصلاح شماره نظر فعال
   useEffect(() => {
     if (active >= displayReviews.length) {
@@ -256,7 +235,6 @@ export default function Reviews() {
   }, [displayReviews.length, active]);
 
   // تشخیص نظرات طولانی
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
   useEffect(() => {
     const checkLongReviews = () => {
       const long: number[] = [];
@@ -278,11 +256,7 @@ export default function Reviews() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", checkLongReviews);
     };
-<<<<<<< HEAD
-  }, [reviews, active, expandedReview, isEnglish]);
-=======
   }, [displayReviews, active, expandedReview]);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
 
   // انتخاب تصادفی نظر هنگام ورود به بخش
   useEffect(() => {
@@ -436,58 +410,22 @@ export default function Reviews() {
     const convertedPhone = normalizePhone(phone);
 
     if (!cleanName || !level || !cleanComment || !convertedPhone) {
-<<<<<<< HEAD
-      alert(
-        tr(
-          "لطفاً همه فیلدهای ضروری را تکمیل کنید.",
-          "Please complete all required fields."
-        )
-      );
-=======
       alert(t.required);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
       return;
     }
 
     if (!/^09\d{9}$/.test(convertedPhone)) {
-<<<<<<< HEAD
-      alert(
-        tr(
-          "شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.",
-          "Please enter a valid Iranian mobile number starting with 09."
-        )
-      );
-=======
       alert(t.invalidPhone);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
       return;
     }
 
     if (!["A1", "A2", "B1", "B2"].includes(level)) {
-<<<<<<< HEAD
-      alert(
-        tr(
-          "لطفاً سطح زبان را انتخاب کنید.",
-          "Please select your German level."
-        )
-      );
-=======
       alert(t.invalidLevel);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
       return;
     }
 
     if (selectedImage && selectedImage.size > 10 * 1024 * 1024) {
-<<<<<<< HEAD
-      alert(
-        tr(
-          "حجم عکس اولیه نباید بیشتر از ۱۰ مگابایت باشد.",
-          "Image size must not exceed 10 MB."
-        )
-      );
-=======
       alert(t.largeImage);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
       return;
     }
 
@@ -501,17 +439,7 @@ export default function Reviews() {
           imageToUpload = await compressImage(selectedImage);
         } catch (error) {
           console.error("Image compression error:", error);
-<<<<<<< HEAD
-
-          alert(
-            tr(
-              "تبدیل عکس ناموفق بود. لطفاً عکس دیگری انتخاب کنید.",
-              "Image processing failed. Please choose another image."
-            )
-          );
-=======
           alert(t.imageError);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
           return;
         }
       }
@@ -537,40 +465,15 @@ export default function Reviews() {
 
       if (!response.ok) {
         if (response.status === 409) {
-<<<<<<< HEAD
-          alert(
-            tr(
-              "شما قبلاً با این شماره نظر ثبت کرده‌اید.",
-              "You have already submitted a review with this phone number."
-            )
-          );
-        } else {
-          alert(
-            isEnglish
-              ? "Failed to submit your review. Please try again."
-              : result?.error ||
-                  "ثبت نظر ناموفق بود. لطفاً دوباره تلاش کنید."
-          );
-=======
           alert(t.duplicate);
         } else {
           alert(result?.error || t.submitError);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
         }
 
         return;
       }
 
-<<<<<<< HEAD
-      alert(
-        tr(
-          "نظر شما با موفقیت ثبت شد.",
-          "Your review was submitted successfully."
-        )
-      );
-=======
       alert(t.success);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
 
       setName("");
       setLevel("");
@@ -604,25 +507,9 @@ export default function Reviews() {
       console.error("Review submission error:", error);
 
       if (error instanceof Error && error.name === "TimeoutError") {
-<<<<<<< HEAD
-        alert(
-          tr(
-            "زمان درخواست تمام شد. قبل از تلاش دوباره، بررسی کن که نظر ثبت نشده باشد.",
-            "The request timed out. Please check whether your review was submitted before trying again."
-          )
-        );
-      } else {
-        alert(
-          tr(
-            "ارتباط با سرور برقرار نشد. لطفاً اتصال را بررسی و دوباره تلاش کنید.",
-            "Could not connect to the server. Please check your connection and try again."
-          )
-        );
-=======
         alert(t.timeout);
       } else {
         alert(t.connectionError);
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
       }
     } finally {
       setIsSubmitting(false);
@@ -635,17 +522,12 @@ export default function Reviews() {
       lang={isEnglish ? "en" : "fa"}
       dir={isEnglish ? "ltr" : "rtl"}
       className="py-20 px-6 bg-gray-50 text-center overflow-hidden"
-      dir={isEnglish ? "ltr" : "rtl"}
     >
       <h2
         ref={randomTriggerRef}
         className="text-3xl font-bold text-blue-900 mb-12"
       >
-<<<<<<< HEAD
-        {tr("نظرات زبان‌آموزان", "Student Reviews")}
-=======
         {t.title}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
       </h2>
 
       <div
@@ -658,22 +540,9 @@ export default function Reviews() {
         onPointerCancel={handlePointerCancel}
       >
         {isLoadingReviews ? (
-<<<<<<< HEAD
-          <p className="text-gray-500">
-            {tr("در حال بارگذاری نظرات...", "Loading reviews...")}
-          </p>
-        ) : reviews.length === 0 ? (
-          <p className="text-gray-500">
-            {tr(
-              "هنوز نظری برای نمایش وجود ندارد.",
-              "No reviews available yet."
-            )}
-          </p>
-=======
           <p className="text-gray-500">{t.loading}</p>
         ) : displayReviews.length === 0 ? (
           <p className="text-gray-500">{t.empty}</p>
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
         ) : (
           displayReviews.map((review, index) => {
             let position = "";
@@ -691,12 +560,7 @@ export default function Reviews() {
                 "-translate-x-40 md:-translate-x-72 scale-95 opacity-70 blur-[1px] z-10";
             }
 
-            // متن مناسب بر اساس زبان سایت
-            // در صورت نبود ترجمه انگلیسی، متن فارسی نمایش داده می‌شود
-            const displayComment = isEnglish
-              ? review.comment_en?.trim() || review.comment
-              : review.comment;
-
+            // تعیین جهت متن بر اساس زبان واقعی نظر
             const commentDirection =
               isEnglish && review.comment_en?.trim()
                 ? "ltr"
@@ -723,11 +587,7 @@ export default function Reviews() {
 
                     <div
                       className="w-full text-center"
-<<<<<<< HEAD
                       dir={commentDirection}
-=======
-                      dir={isEnglish ? "ltr" : "rtl"}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
                     >
                       <p
                         ref={(element) => {
@@ -739,11 +599,7 @@ export default function Reviews() {
                             : "line-clamp-7"
                         }`}
                       >
-<<<<<<< HEAD
-                        "{displayComment}"
-=======
                         "{getComment(review)}"
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
                       </p>
 
                       {longReviews.includes(index) && (
@@ -757,13 +613,8 @@ export default function Reviews() {
                           className="text-blue-600 text-sm mt-2"
                         >
                           {expandedReview === index
-<<<<<<< HEAD
-                            ? tr("بستن", "Close")
-                            : tr("ادامه مطلب", "Read more")}
-=======
                             ? t.close
                             : t.more}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
                         </button>
                       )}
                     </div>
@@ -800,14 +651,7 @@ export default function Reviews() {
                       </h3>
 
                       <span className="text-gray-500 text-sm">
-<<<<<<< HEAD
-                        {tr(
-                          `سطح ${review.level}`,
-                          `Level ${review.level}`
-                        )}
-=======
                         {t.level} {review.level}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
                       </span>
                     </div>
                   </div>
@@ -836,11 +680,7 @@ export default function Reviews() {
           disabled={displayReviews.length <= 1}
           className="bg-gray-200 px-6 py-3 rounded-full disabled:opacity-50"
         >
-<<<<<<< HEAD
-          {tr("قبلی", "Previous")}
-=======
           {t.previous}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
         </button>
 
         <button
@@ -849,11 +689,7 @@ export default function Reviews() {
           disabled={displayReviews.length <= 1}
           className="bg-blue-900 text-white px-6 py-3 rounded-full disabled:opacity-50"
         >
-<<<<<<< HEAD
-          {tr("بعدی", "Next")}
-=======
           {t.next}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
         </button>
 
         <button
@@ -861,11 +697,7 @@ export default function Reviews() {
           onClick={() => setShowForm((previous) => !previous)}
           className="border border-blue-900 text-blue-900 px-6 py-3 rounded-full"
         >
-<<<<<<< HEAD
-          {tr("ثبت نظر", "Write a Review")}
-=======
           {t.add}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
         </button>
       </div>
 
@@ -875,20 +707,12 @@ export default function Reviews() {
           dir={isEnglish ? "ltr" : "rtl"}
         >
           <h3 className="text-xl font-bold text-blue-900 mb-6">
-<<<<<<< HEAD
-            {tr("ثبت نظر شما", "Write Your Review")}
-=======
             {t.formTitle}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
           </h3>
 
           <input
             type="text"
-<<<<<<< HEAD
-            placeholder={tr("نام و نام خانوادگی", "Full Name")}
-=======
             placeholder={t.name}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
             value={name}
             maxLength={100}
             onChange={(event) => setName(event.target.value)}
@@ -898,11 +722,7 @@ export default function Reviews() {
           <input
             type="tel"
             inputMode="tel"
-<<<<<<< HEAD
-            placeholder={tr("شماره تلفن", "Phone Number")}
-=======
             placeholder={t.phone}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
             value={phone}
             maxLength={15}
             onChange={(event) => setPhone(event.target.value)}
@@ -915,13 +735,7 @@ export default function Reviews() {
             onChange={(event) => setLevel(event.target.value)}
             className="w-full border rounded-xl p-3 mb-4"
           >
-<<<<<<< HEAD
-            <option value="">
-              {tr("انتخاب سطح زبان", "Select Your Level")}
-            </option>
-=======
             <option value="">{t.selectLevel}</option>
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
             <option value="A1">A1</option>
             <option value="A2">A2</option>
             <option value="B1">B1</option>
@@ -929,11 +743,7 @@ export default function Reviews() {
           </select>
 
           <textarea
-<<<<<<< HEAD
-            placeholder={tr("نظر شما", "Your Review")}
-=======
             placeholder={t.comment}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
             value={text}
             maxLength={3000}
             onChange={(event) => setText(event.target.value)}
@@ -942,16 +752,7 @@ export default function Reviews() {
           />
 
           <label className="w-full border rounded-xl p-3 mb-2 block text-gray-600 cursor-pointer text-center">
-<<<<<<< HEAD
-            {selectedImageName
-              ? tr("عکس انتخاب شد ✅", "Image selected ✅")
-              : tr(
-                  "انتخاب پروفایل (اختیاری)",
-                  "Choose Profile Picture (Optional)"
-                )}
-=======
             {selectedImageName ? t.imageSelected : t.selectImage}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
 
             <input
               type="file"
@@ -974,13 +775,7 @@ export default function Reviews() {
             disabled={isSubmitting}
             className="w-full bg-blue-900 text-white py-3 rounded-xl disabled:opacity-50"
           >
-<<<<<<< HEAD
-            {isSubmitting
-              ? tr("در حال ارسال...", "Submitting...")
-              : tr("ارسال نظر", "Submit Review")}
-=======
             {isSubmitting ? t.sending : t.submit}
->>>>>>> 3a5d93313d234e7082f61909551e1e5bcf3abdcd
           </button>
         </div>
       )}
