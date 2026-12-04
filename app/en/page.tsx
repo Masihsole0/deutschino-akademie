@@ -148,7 +148,7 @@ export default function EnglishHomePage() {
     `https://wa.me/989130061984?text=${encodeURIComponent(message)}`;
 
   const whatsappUrl = getWhatsAppUrl(
-    "Hello Masih! I'm interested in private online German lessons in English. Could you please share the available times?"
+    "Hello Masih! I'm interested in private online German lessons in English. Could you please share the available times and course details?"
   );
 
   const trackEvent = (eventName: string, location: string) => {
@@ -163,21 +163,25 @@ export default function EnglishHomePage() {
   const courses = [
     {
       title: "A1",
+      price: 15,
       description:
         "Start learning German from zero and build a strong foundation in grammar, vocabulary and communication.",
     },
     {
       title: "A2",
+      price: 18,
       description:
         "Expand your German vocabulary and improve your ability to communicate in everyday situations.",
     },
     {
       title: "B1",
+      price: 20,
       description:
         "Develop independent communication skills and use German more confidently in daily life.",
     },
     {
       title: "B2",
+      price: 25,
       description:
         "Improve your German for advanced communication, education, work and exam preparation.",
     },
@@ -234,7 +238,7 @@ export default function EnglishHomePage() {
     {
       question: "How much does a private German lesson cost?",
       answer:
-        "A private online German lesson costs €15 for 60 minutes.",
+        "Each private online lesson lasts 60 minutes. A1 costs €15, A2 costs €18, B1 costs €20 and B2 costs €25 per lesson.",
     },
     {
       question: "Can I prepare for Goethe or telc exams?",
@@ -279,55 +283,37 @@ export default function EnglishHomePage() {
             aria-label="Main navigation"
             className="mt-2 flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-3 border-t border-gray-100 pt-3"
           >
-            <a
-              href="#why-us"
-              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
-            >
+            <a href="#why-us" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
               Why Deutschino?
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a
-              href="#courses"
-              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
-            >
+            <a href="#courses" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
               Courses
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a
-              href="#about"
-              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
-            >
+            <a href="#about" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
               About the teacher
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a
-              href="#reviews"
-              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
-            >
+            <a href="#reviews" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
               Student reviews
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a
-              href="#faq"
-              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
-            >
+            <a href="#faq" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
               FAQ
             </a>
 
             <span className="h-1 w-1 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
 
-            <a
-              href="#contact"
-              className="text-sm font-medium text-blue-900 transition hover:text-blue-600"
-            >
+            <a href="#contact" className="text-sm font-medium text-blue-900 transition hover:text-blue-600">
               Contact
             </a>
 
@@ -353,10 +339,7 @@ export default function EnglishHomePage() {
           aria-hidden="true"
         />
 
-        <div
-          className="absolute inset-0 bg-black/60"
-          aria-hidden="true"
-        />
+        <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto w-full max-w-4xl">
           <h1 className="text-3xl font-extrabold leading-[1.7] tracking-tight text-white md:text-5xl md:leading-[1.6]">
@@ -395,7 +378,7 @@ export default function EnglishHomePage() {
           </div>
 
           <p className="mt-5 text-sm font-semibold text-white">
-            €15 / 60-minute private lesson
+            Private lessons from €15 / 60 minutes
           </p>
         </div>
       </section>
@@ -418,18 +401,13 @@ export default function EnglishHomePage() {
             </p>
           </div>
 
-          <div
-            dir="ltr"
-            className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
-          >
+          <div dir="ltr" className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
             {benefits.map((benefit) => (
               <article
                 key={benefit.title}
                 className="rounded-xl border border-blue-800 bg-blue-900 p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-blue-800 hover:shadow-lg sm:rounded-2xl sm:p-6"
               >
-                <div className="mb-4 text-3xl">
-                  {benefit.icon}
-                </div>
+                <div className="mb-4 text-3xl">{benefit.icon}</div>
 
                 <h3 className="text-sm font-bold text-white sm:text-lg">
                   {benefit.title}
@@ -462,13 +440,10 @@ export default function EnglishHomePage() {
             </p>
           </div>
 
-          <div
-            dir="ltr"
-            className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"
-          >
+          <div dir="ltr" className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {courses.map((course) => {
               const courseMessage =
-                `Hello Masih! I'm interested in private online German lessons at level ${course.title}. Could you please share the available times?`;
+                `Hello Masih! I'm interested in private online German lessons at level ${course.title}. I understand the price is €${course.price} for a 60-minute lesson. Could you please share the available times?`;
 
               return (
                 <article
@@ -484,7 +459,7 @@ export default function EnglishHomePage() {
                   </p>
 
                   <p className="mt-3 text-sm font-bold leading-7 text-blue-900">
-                    €15 / 60-minute lesson
+                    €{course.price} / 60-minute lesson
                   </p>
 
                   <a
@@ -636,7 +611,7 @@ export default function EnglishHomePage() {
           </div>
 
           <div className="space-y-3">
-            {faqs.map((faq, index) => (
+            {faqs.map((faq) => (
               <details
                 key={faq.question}
                 className="group rounded-xl border border-gray-200 bg-white p-5 transition hover:border-blue-200"
@@ -674,10 +649,7 @@ export default function EnglishHomePage() {
       </section>
 
       {/* REVIEWS */}
-      <section
-        id="reviews"
-        className="bg-white py-16 md:py-20"
-      >
+      <section id="reviews" className="bg-white py-16 md:py-20">
         <Reviews />
       </section>
 
@@ -698,7 +670,6 @@ export default function EnglishHomePage() {
 
         <div className="relative mx-auto max-w-6xl px-6 py-12">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
-
             {/* CONTACT */}
             <div className="text-left">
               <h2 className="mb-6 text-xl font-bold">
