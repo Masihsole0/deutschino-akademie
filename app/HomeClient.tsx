@@ -162,25 +162,25 @@ export default function Home() {
     {
       title: "A1",
       description: "شروع از صفر؛ یادگیری پایه‌ای گرامر، واژگان و مکالمه",
-      price: "شهریه از ۳,۹۰۰,۰۰۰ تومان",
+      price: "شهریه خصوصی: ۹۹۰,۰۰۰ تومان",
       href: "/courses/a1",
     },
     {
       title: "A2",
       description: "تقویت پایه زبان و توانایی ارتباط در موقعیت‌های روزمره",
-      price: "شهریه از ۵,۵۰۰,۰۰۰ تومان",
+      price: "شهریه خصوصی: ۱,۱۹۰,۰۰۰ تومان",
       href: "/courses/a2",
     },
     {
       title: "B1",
       description: "رسیدن به سطح مستقل و تقویت چهار مهارت اصلی زبان آلمانی",
-      price: "شهریه از ۶,۰۰۰,۰۰۰ تومان",
+      price: "شهریه خصوصی: ۱,۳۹۰,۰۰۰ تومان",
       href: "/courses/b1",
     },
     {
       title: "B2",
       description: "تسلط بیشتر بر زبان آلمانی و آمادگی برای موقعیت‌های پیشرفته",
-      price: "شهریه از ۶,۹۰۰,۰۰۰ تومان",
+      price: "شهریه خصوصی: ۱,۵۹۰,۰۰۰ تومان",
       href: "/courses/b2",
     },
     {
@@ -524,95 +524,94 @@ export default function Home() {
         <Reviews />
       </section>
 
-      
-{/* FOOTER */}
-<footer
-  id="contact"
-  className="relative scroll-mt-[-80px] overflow-hidden bg-blue-950 text-white"
->
-  <img
-    src="/footer-bg.png"
-    alt=""
-    aria-hidden="true"
-    loading="lazy"
-    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10"
-  />
+      {/* FOOTER */}
+      <footer
+        id="contact"
+        className="relative scroll-mt-[-80px] overflow-hidden bg-blue-950 text-white"
+      >
+        <img
+          src="/footer-bg.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10"
+        />
 
-  <div className="absolute inset-0 bg-blue-950/75" />
+        <div className="absolute inset-0 bg-blue-950/75" />
 
-  <div className="relative mx-auto max-w-6xl px-6 py-12">
-    <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
+        <div className="relative mx-auto max-w-6xl px-6 py-12">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
 
-      {/* CONTACT */}
-      <div dir="rtl" className="text-right">
-        <h2 className="mb-6 text-xl font-bold">
-          اطلاعات تماس
-        </h2>
+            {/* CONTACT */}
+            <div dir="rtl" className="text-right">
+              <h2 className="mb-6 text-xl font-bold">
+                اطلاعات تماس
+              </h2>
 
-        <div className="space-y-5 text-sm leading-8 text-blue-100">
-          <div>
-            <p className="mb-2 font-semibold text-white">
-              آدرس آکادمی
-            </p>
+              <div className="space-y-5 text-sm leading-8 text-blue-100">
+                <div>
+                  <p className="mb-2 font-semibold text-white">
+                    آدرس آکادمی
+                  </p>
 
-            <address className="not-italic">
-              اصفهان، خیابان آذر، خیابان خلجا، خیابان عمومی‌ها،
-              بن‌بست قاسمی، پلاک ۵۴، آکادمی دویچینو
-            </address>
+                  <address className="not-italic">
+                    اصفهان، خیابان آذر، خیابان خلجا، خیابان عمومی‌ها،
+                    بن‌بست قاسمی، پلاک ۵۴، آکادمی دویچینو
+                  </address>
 
-            <div className="mt-3 max-w-sm overflow-hidden rounded-xl">
-              <iframe
-                src="https://www.google.com/maps?q=32.6567661,51.6615963&output=embed"
-                width="100%"
-                height="160"
-                style={{ border: 0 }}
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                title="موقعیت آکادمی دویچینو در اصفهان"
-              />
+                  <div className="mt-3 max-w-sm overflow-hidden rounded-xl">
+                    <iframe
+                      src="https://www.google.com/maps?q=32.6567661,51.6615963&output=embed"
+                      width="100%"
+                      height="160"
+                      style={{ border: 0 }}
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      title="موقعیت آکادمی دویچینو در اصفهان"
+                    />
+                  </div>
+
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&destination=32.6567661%2C51.6615963"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center justify-center rounded-lg bg-green-700 px-4 py-2 text-sm text-white transition hover:bg-green-600"
+                  >
+                    مسیریابی به آکادمی
+                  </a>
+                </div>
+
+                <div>
+                  <p className="mb-1 font-semibold text-white">
+                    شماره تماس
+                  </p>
+
+                  <a
+                    href="tel:+989130061984"
+                    dir="ltr"
+                    className="inline-block hover:text-white"
+                  >
+                    09130061984
+                  </a>
+                </div>
+
+                <div>
+                  <p className="mb-1 font-semibold text-white">
+                    مشاوره و ثبت‌نام
+                  </p>
+
+                  <a
+                    href={whatsappUrl}
+                    onClick={() => trackEvent("whatsapp_click", "footer")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block underline underline-offset-4 transition hover:text-white"
+                  >
+                    پیام در واتساپ
+                  </a>
+                </div>
+              </div>
             </div>
-
-            <a
-              href="https://www.google.com/maps/dir/?api=1&destination=32.6567661%2C51.6615963"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center justify-center rounded-lg bg-green-700 px-4 py-2 text-sm text-white transition hover:bg-green-600"
-            >
-              مسیریابی به آکادمی
-            </a>
-          </div>
-
-          <div>
-            <p className="mb-1 font-semibold text-white">
-              شماره تماس
-            </p>
-
-            <a
-              href="tel:+989130061984"
-              dir="ltr"
-              className="inline-block hover:text-white"
-            >
-              09130061984
-            </a>
-          </div>
-
-          <div>
-            <p className="mb-1 font-semibold text-white">
-              مشاوره و ثبت‌نام
-            </p>
-
-            <a
-              href={whatsappUrl}
-              onClick={() => trackEvent("whatsapp_click", "footer")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block underline underline-offset-4 transition hover:text-white"
-            >
-              پیام در واتساپ
-            </a>
-          </div>
-        </div>
-      </div>
 
             {/* ACADEMY */}
             <div className="flex flex-col items-center justify-center md:items-start">

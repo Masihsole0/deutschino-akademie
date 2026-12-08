@@ -146,7 +146,7 @@ const faqs = [
   {
     question: "هزینه کلاس خصوصی و گروهی B1 چقدر است؟",
     answer:
-      "هزینه بسته ۱۰ جلسه‌ای کلاس خصوصی ۱۳ میلیون تومان و کلاس گروهی ۶ میلیون تومان است. مدت هر جلسه ۹۰ دقیقه است.",
+      "هزینه بسته ۱۰ جلسه‌ای کلاس خصوصی ۱۳٬۹۰۰٬۰۰۰ تومان و کلاس گروهی ۶ میلیون تومان است. مدت هر جلسه ۹۰ دقیقه است.",
   },
   {
     question: "کلاس‌ها حضوری هستند یا آنلاین؟",
@@ -328,14 +328,14 @@ export default function B1Page() {
                   <Wallet size={19} className="shrink-0 text-[#0A2540]" />
 
                   <p className="text-lg font-bold text-[#0A2540] md:text-2xl">
-                    ۱۳٬۰۰۰٬۰۰۰
+                    ۱۳٬۹۰۰٬۰۰۰
                   </p>
                 </div>
 
                 <p className="mb-3 text-xs text-gray-500">تومان</p>
 
                 <p className="mb-4 text-xs leading-6 text-gray-600">
-                  هر جلسه ۱٬۳۰۰٬۰۰۰ تومان
+                  هر جلسه ۱٬۳۹۰٬۰۰۰ تومان
                 </p>
 
                 <TrackedWhatsAppLink

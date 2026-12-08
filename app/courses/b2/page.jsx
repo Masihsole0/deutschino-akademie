@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -146,7 +145,7 @@ const faqs = [
   {
     question: "هزینه کلاس خصوصی و گروهی B2 چقدر است؟",
     answer:
-      "هزینه بسته خصوصی ۱۰ جلسه‌ای ۱۵ میلیون تومان و هزینه بسته گروهی ۱۰ ساعته ۶ میلیون و ۹۰۰ هزار تومان است.",
+      "هزینه بسته خصوصی ۱۰ جلسه‌ای ۱۵ میلیون و ۹۰۰ هزار تومان و هزینه بسته گروهی ۱۰ ساعته ۶ میلیون و ۹۰۰ هزار تومان است.",
   },
   {
     question: "ظرفیت کلاس گروهی چقدر است؟",
@@ -329,14 +328,14 @@ export default function B2Page() {
                   <Wallet size={19} className="shrink-0 text-[#0A2540]" />
 
                   <p className="text-lg font-bold text-[#0A2540] md:text-2xl">
-                    ۱۵٬۰۰۰٬۰۰۰
+                    ۱۵٬۹۰۰٬۰۰۰
                   </p>
                 </div>
 
                 <p className="mb-3 text-xs text-gray-500">تومان</p>
 
                 <p className="mb-4 text-xs leading-6 text-gray-600">
-                  هر جلسه ۱٬۵۰۰٬۰۰۰ تومان
+                  هر جلسه ۱٬۵۹۰٬۰۰۰ تومان
                 </p>
 
                 <TrackedWhatsAppLink

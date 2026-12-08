@@ -324,14 +324,14 @@ export default function A1Page() {
                   <Wallet size={19} className="shrink-0 text-[#0A2540]" />
 
                   <p className="text-lg font-bold text-[#0A2540] md:text-2xl">
-                    ۸٬۹۰۰٬۰۰۰
+                    ۹٬۹۰۰٬۰۰۰
                   </p>
                 </div>
 
                 <p className="mb-3 text-xs text-gray-500">تومان</p>
 
                 <p className="mb-4 text-xs leading-6 text-gray-600">
-                  هر جلسه ۸۹۰ هزار تومان
+                  هر جلسه ۹۹۰ هزار تومان
                 </p>
 
                 <TrackedWhatsAppLink

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -163,25 +162,25 @@ export default function EnglishHomePage() {
   const courses = [
     {
       title: "A1",
-      price: 15,
+      price: 8,
       description:
         "Start learning German from zero and build a strong foundation in grammar, vocabulary and communication.",
     },
     {
       title: "A2",
-      price: 18,
+      price: 10,
       description:
         "Expand your German vocabulary and improve your ability to communicate in everyday situations.",
     },
     {
       title: "B1",
-      price: 20,
+      price: 12,
       description:
         "Develop independent communication skills and use German more confidently in daily life.",
     },
     {
       title: "B2",
-      price: 25,
+      price: 18,
       description:
         "Improve your German for advanced communication, education, work and exam preparation.",
     },
@@ -238,7 +237,7 @@ export default function EnglishHomePage() {
     {
       question: "How much does a private German lesson cost?",
       answer:
-        "Each private online lesson lasts 90 minutes. A1 costs €15, A2 costs €18, B1 costs €20 and B2 costs €25 per lesson.",
+        "Each private online lesson lasts 90 minutes. A1 costs €8, A2 costs €10, B1 costs €12 and B2 costs €18 per lesson.",
     },
     {
       question: "Can I prepare for Goethe or telc exams?",
@@ -378,7 +377,7 @@ export default function EnglishHomePage() {
           </div>
 
           <p className="mt-5 text-sm font-semibold text-white">
-            Private lessons from €15 / 90 minutes
+            Private lessons from €8 / 90 minutes
           </p>
         </div>
       </section>
